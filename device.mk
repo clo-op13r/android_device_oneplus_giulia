@@ -48,6 +48,10 @@ PRODUCT_PACKAGES +=     init.haptics.rc
 # OnePlus Settings
 PRODUCT_PACKAGES += \n    OnePlusSettings
 
+# OnePlus Settings
+PRODUCT_PACKAGES += \
+    DeviceSettings
+
 # Overlays
 DEVICE_PACKAGE_OVERLAYS += \
     $(LOCAL_PATH)/overlay-custom
