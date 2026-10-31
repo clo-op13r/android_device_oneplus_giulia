@@ -1,17 +1,54 @@
+//
+// Copyright (C) 2017-2022 The LineageOS Project
+//
 // SPDX-License-Identifier: Apache-2.0
+//
 
 android_app {
-    name: "OnePlusSettings",
-    defaults: ["SettingsLibDefaults"],
-    srcs: ["src/**/*.java"],
+    name: "DeviceSettings",
+
+    srcs: [
+        "src/**/*.java",
+        "src/**/*.kt",
+    ],
+    resource_dirs: ["res"],
     certificate: "platform",
     platform_apis: true,
     system_ext_specific: true,
-    required: ["init.oneplus-settings.rc"],
+    privileged: true,
+    init_rc: ["init.device.settings.rc"],
 
     static_libs: [
+        "ax_compose",
+        "SettingsLib",
+        "androidx.activity_activity-compose",
+        "androidx.core_core-ktx",
+        "androidx.appcompat_appcompat",
+        "com.google.android.material_material",
+        "androidx.compose.animation_animation-core",
+        "androidx.compose.animation_animation-graphics",
+        "androidx.compose.foundation_foundation",
+        "androidx.compose.material3_material3",
+        "androidx.compose.material3_material3-window-size-class",
+        "androidx.compose.material_material-icons-core",
+        "androidx.compose.material_material-icons-extended",
+        "androidx.compose.runtime_runtime",
+        "androidx.compose.ui_ui",
+        "androidx.navigation_navigation-compose",
+        "androidx.lifecycle_lifecycle-runtime-compose",
         "androidx.preference_preference",
-        "org.lineageos.settings.resources",
+        "kotlinx-coroutines-core",
+        "kotlin-stdlib",
+    ],
+
+    kotlincflags: [
+        "-Xjvm-default=all",
+        "-opt-in=kotlin.RequiresOptIn",
+        "-P plugin:androidx.compose.compiler.plugins.kotlin:sourceInformation=true",
+    ],
+
+    required: [
+        "privapp-permissions-device_settings.xml",
     ],
 
     optimize: {
@@ -20,8 +57,8 @@ android_app {
 }
 
 prebuilt_etc {
-    name: "init.oneplus-settings.rc",
-    src: "init.oneplus-settings.rc",
-    sub_dir: "init",
-    vendor: true,
+    name: "privapp-permissions-device_settings.xml",
+    src: "privapp-permissions-device_settings.xml",
+    sub_dir: "permissions",
+    system_ext_specific: true,
 }
