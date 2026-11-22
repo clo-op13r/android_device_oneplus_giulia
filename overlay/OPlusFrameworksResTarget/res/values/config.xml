@@ -405,4 +405,28 @@
     <string-array name=config_deviceKeyHandlerClasses translatable=false>
         <item>org.lineageos.settings.device.KeyHandler</item>
     </string-array>
+
+    <!-- A string config in svg path format for the main display shape.
+         (@see https://www.w3.org/TR/SVG/paths.html#PathData).
+
+         This config must be set unless:
+         1. {@link Configuration#isScreenRound} is true which means the display shape is circular
+            and the system will auto-generate a circular shape.
+         2. The display has no rounded corner and the system will auto-generate a rectangular shape.
+         (@see DisplayShape#createDefaultDisplayShape)
+
+         Note: If the display supports multiple resolutions, please define the path config based on
+         the highest resolution so that it can be scaled correctly in each resolution. -->
+    <string translatable=false name=config_mainDisplayShape>
+        M 115,0
+        L 1149,0
+        A 115,115 0 0,1 1264,115
+        L 1264,2665
+        A 115,115 0 0,1 1149,2780
+        L 115,2780
+        A 115,115 0 0,1 0,2665
+        L 0,115
+        A 115,115 0 0,1 115,0
+        Z
+    </string>
 </resources>
