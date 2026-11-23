@@ -14,7 +14,6 @@ PRODUCT_PACKAGES += \
 
 # Alert slider
 PRODUCT_PACKAGES += \
-    KeyHandler \
     tri-state-key-calibrate
 
 # Screen-off touch gestures
@@ -48,7 +47,7 @@ PRODUCT_PACKAGES += \
 
 # OnePlus Settings
 PRODUCT_PACKAGES += \
-    OnePlusSettings
+    DeviceSettings
 
 # Overlays
 DEVICE_PACKAGE_OVERLAYS += \
@@ -58,8 +57,6 @@ PRODUCT_PACKAGES += \
     FrameworksResEuicc_EU \
     FrameworksResEuicc_NA \
     FrameworksResEuicc_ROW \
-    KeyHandlerResTarget \
-    OnePlusSettingsResTarget \
     OPlusFrameworksResTarget \
     OPlusGameSpaceResTarget \
     OPlusSettingsProviderResTarget \
