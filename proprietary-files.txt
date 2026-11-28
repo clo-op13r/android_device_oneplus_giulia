@@ -1474,27 +1474,6 @@ odm/etc/vintf/manifest/vintf_manifext_aidl_panelchaplin.xml
 odm/lib64/libPanelChaplin.so
 vendor/lib64/libPanelChaplin.so;MODULE_SUFFIX=_vendor
 
-# Display (Pixelworks)
-odm/etc/Custom_LUT_hlg.cube
-odm/etc/hdr3dlut_pq_qcom_grid_out_rgb.cube
-odm/lib64/libpwirisfeature.so
-odm/lib64/libpwirishalwrapper.so
-odm/lib64/vendor.pixelworks.hardware.display@1.0.so
-odm/lib64/vendor.pixelworks.hardware.display@1.1.so
-odm/lib64/vendor.pixelworks.hardware.display@1.2.so
-odm/lib64/vendor.pixelworks.hardware.feature@1.0.so
-odm/lib64/vendor.pixelworks.hardware.feature@1.1.so
-vendor/lib64/libpwirisfeature.so;MODULE_SUFFIX=_vendor
-vendor/lib64/libpwirishal.so
-vendor/lib64/libpwirishalwrapper.so;MODULE_SUFFIX=_vendor
-vendor/lib64/vendor.pixelworks.hardware.display-V2-ndk.so
-vendor/lib64/vendor.pixelworks.hardware.display@1.0.so;MODULE_SUFFIX=_vendor
-vendor/lib64/vendor.pixelworks.hardware.display@1.1.so;MODULE_SUFFIX=_vendor
-vendor/lib64/vendor.pixelworks.hardware.display@1.2.so;MODULE_SUFFIX=_vendor
-vendor/lib64/vendor.pixelworks.hardware.feature-V1-ndk.so
-vendor/lib64/vendor.pixelworks.hardware.feature@1.0.so;MODULE_SUFFIX=_vendor
-vendor/lib64/vendor.pixelworks.hardware.feature@1.1.so;MODULE_SUFFIX=_vendor
-
 # Display (SDM)
 vendor/bin/init.qti.graphics.sh
 vendor/etc/display/DPU1010.xml
@@ -1617,7 +1596,7 @@ odm/vendor/firmware/uff_spi.b07
 odm/vendor/firmware/uff_spi.b08
 odm/vendor/firmware/uff_spi.mdt
 
-# Fingerprint Pay firmware
+# Fingerprint pay firmware
 odm/vendor/firmware/alipay.b00
 odm/vendor/firmware/alipay.b01
 odm/vendor/firmware/alipay.b02
@@ -1629,7 +1608,7 @@ odm/vendor/firmware/alipay.b07
 odm/vendor/firmware/alipay.b08
 odm/vendor/firmware/alipay.mdt
 
-# Graphics (Adreno firmware)
+# Graphics firmware
 vendor/firmware/gen70900_aqe.fw
 vendor/firmware/gen70900_sqe.fw
 vendor/firmware/gen70900_zap.mbn
@@ -1698,7 +1677,7 @@ vendor/lib64/libdtlm.so
 # Sensors
 vendor/lib64/sensors.qsh.so
 
-# Sensors config
+# Sensors configs
 odm/etc/sensor/config/giulia_qrd_ois_system.json
 odm/etc/sensor/config/json_list
 odm/etc/sensor/config/lanai_mtp_alsps.json
@@ -1716,7 +1695,7 @@ odm/etc/sensor/config/lux_aod.json
 odm/etc/sensor/config/oplus_car_motion.json
 odm/etc/sensor/sensor_config.json
 
-# Touchscreen firmware
+# Touch firmware
 odm/firmware/tp/23851/FW_S3910_BOE.img
 odm/firmware/tp/23851/FW_S3910_BOE_FAE.img
 odm/firmware/tp/23851/FW_S3910_BOE_HBP.img
