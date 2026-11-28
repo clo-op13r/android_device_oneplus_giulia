@@ -32,14 +32,7 @@ PRODUCT_PACKAGES += \
     hwservicemanager
 
 # Init
-PRODUCT_PACKAGES += \
-    init.haptics.rc
-
-# Keymint
-PRODUCT_PACKAGES += \
-    android.hardware.security.keymint3-service.strongbox.nxp \
-    android.hardware.weaver-service.nxp
-
+PRODUCT_PACKAGES += \n    init.haptics.rc
 # LiveDisplay
 $(call soong_config_set_bool,OPLUS_LINEAGE_LIVEDISPLAY_HAL,ENABLE_SE,false)
 
