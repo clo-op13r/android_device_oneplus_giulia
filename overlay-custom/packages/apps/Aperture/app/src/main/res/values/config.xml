@@ -7,10 +7,10 @@
     <!-- Enable auxiliary cameras selector. -->
     <bool name="config_enableAuxCameras">true</bool>
 
-    <!-- List of ID of auxiliary cameras that must be ignored by the app. -->
-     <string-array name="config_ignoredAuxCameraIds">
-         <item>0</item>
-     </string-array>
+    <string-array name="config_ignoredAuxCameraIds">
+        <item>2</item> <!-- Standalone IMX906, already exposed by camera 0. -->
+        <item>5</item> <!-- Logical rear camera grouping the same sensors. -->
+    </string-array>
 
     <!-- An array of triplets made of (camera ID, qualities, framerates).
          These video modes will be added to the available
@@ -40,6 +40,5 @@
         <!-- The main camera's 4K stream is unstable above 30 fps in Aperture. -->
         <item>0</item> <item>uhd</item>           <item>-60|-120</item>
         <item>1</item> <item>sd|hd|fhd</item>     <item>60</item>
-        <item>2</item> <item>sd|hd|fhd|uhd</item> <item>60</item>
     </string-array>
 </resources>
