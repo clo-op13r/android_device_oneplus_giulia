@@ -12,6 +12,11 @@
         <item>5</item> <!-- Logical rear camera grouping the same sensors. -->
     </string-array>
 
+    <!-- The main camera corrupts preview frames with a native 16:9 JPEG/R stream. -->
+    <string-array name="config_cropWideUltraHdrCameraIds">
+        <item>0</item>
+    </string-array>
+
     <!-- An array of triplets made of (camera ID, qualities, framerates).
          These video modes will be added to the available
          quality/framerate combinations of a camera device.
