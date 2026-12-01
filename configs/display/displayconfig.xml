@@ -319,4 +319,81 @@ SPDX-License-Identifier: BSD-3-Clause-Clear
   <screenBrightnessRampSlowIncrease>0.04</screenBrightnessRampSlowIncrease>
   <screenBrightnessRampIncreaseMaxMillis>1000</screenBrightnessRampIncreaseMaxMillis>
   <screenBrightnessRampDecreaseMaxMillis>1000</screenBrightnessRampDecreaseMaxMillis>
+  <!-- Allow several FusionLight samples before accepting a change in ambient lux. -->
+  <autoBrightness enabled="true">
+    <brighteningLightDebounceMillis>1000</brighteningLightDebounceMillis>
+    <darkeningLightDebounceMillis>2500</darkeningLightDebounceMillis>
+  </autoBrightness>
+
+  <lightSensor>
+    <name>Oplus FusionLight Sensor</name>
+  </lightSensor>
+
+  <displayBrightnessChangeThresholds>
+    <brighteningThresholds>
+      <brightnessThresholdPoints>
+        <brightnessThresholdPoint>
+          <threshold>0</threshold>
+          <percentage>2</percentage>
+        </brightnessThresholdPoint>
+      </brightnessThresholdPoints>
+    </brighteningThresholds>
+    <darkeningThresholds>
+      <brightnessThresholdPoints>
+        <brightnessThresholdPoint>
+          <threshold>0</threshold>
+          <percentage>3</percentage>
+        </brightnessThresholdPoint>
+      </brightnessThresholdPoints>
+    </darkeningThresholds>
+  </displayBrightnessChangeThresholds>
+
+  <!-- Require a measurable increase even at 0 lux, where a percentage alone has no effect. -->
+  <ambientBrightnessChangeThresholds>
+    <brighteningThresholds>
+      <minimum>1.5</minimum>
+      <brightnessThresholdPoints>
+        <brightnessThresholdPoint>
+          <threshold>0</threshold>
+          <percentage>50</percentage>
+        </brightnessThresholdPoint>
+        <brightnessThresholdPoint>
+          <threshold>50</threshold>
+          <percentage>15</percentage>
+        </brightnessThresholdPoint>
+        <brightnessThresholdPoint>
+          <threshold>150</threshold>
+          <percentage>7.5</percentage>
+        </brightnessThresholdPoint>
+        <brightnessThresholdPoint>
+          <threshold>500</threshold>
+          <percentage>6</percentage>
+        </brightnessThresholdPoint>
+        <brightnessThresholdPoint>
+          <threshold>1000</threshold>
+          <percentage>5</percentage>
+        </brightnessThresholdPoint>
+      </brightnessThresholdPoints>
+    </brighteningThresholds>
+    <darkeningThresholds>
+      <brightnessThresholdPoints>
+        <brightnessThresholdPoint>
+          <threshold>0</threshold>
+          <percentage>10</percentage>
+        </brightnessThresholdPoint>
+        <brightnessThresholdPoint>
+          <threshold>50</threshold>
+          <percentage>5</percentage>
+        </brightnessThresholdPoint>
+        <brightnessThresholdPoint>
+          <threshold>150</threshold>
+          <percentage>4.5</percentage>
+        </brightnessThresholdPoint>
+        <brightnessThresholdPoint>
+          <threshold>500</threshold>
+          <percentage>5</percentage>
+        </brightnessThresholdPoint>
+      </brightnessThresholdPoints>
+    </darkeningThresholds>
+  </ambientBrightnessChangeThresholds>
 </displayConfiguration>
