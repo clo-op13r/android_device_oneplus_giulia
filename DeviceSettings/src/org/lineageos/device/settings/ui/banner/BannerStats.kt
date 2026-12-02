@@ -54,7 +54,7 @@ object BannerFacts {
         return sku.uppercase(Locale.US)
     }
 
-    fun modelName(sku: String): String = "13"
+    fun modelName(sku: String): String = "13R"
 
     fun readVolatile(context: Context): BannerSnapshot {
         val mem = memory()
