@@ -23,9 +23,6 @@ TARGET_KERNEL_ADDITIONAL_FLAGS += \
     CONFIG_GIULIA_DTB=y \
     CONFIG_GIULIAC_DTB=y
 
-# SEPolicy
-SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
-
 # Properties
 TARGET_ODM_PROP += $(DEVICE_PATH)/properties/odm.prop
 TARGET_SYSTEM_EXT_PROP += $(DEVICE_PATH)/properties/system_ext.prop
