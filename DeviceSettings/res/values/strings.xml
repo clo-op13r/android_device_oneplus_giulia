@@ -58,11 +58,13 @@
     <!-- Vibration & Haptics -->
     <string name="vibration_category_title">Vibration &amp; Haptics</string>
     <string name="haptic_profile_title">Haptic profile</string>
-    <string name="haptic_profile_op13crisp">OnePlus 13 Crisp (Stock - Default)</string>
-    <string name="haptic_profile_op13gentle">OnePlus 13 Gentle (Soft)</string>
-    <string name="haptic_profile_yaap_gentle">YAAP Gentle</string>
-    <string name="haptic_profile_yaap_crisp">YAAP Crisp</string>
-    <string name="haptic_profile_richtap">RichTap Standard</string>
+    <string name="haptic_profile_default">Stock Default</string>
+    <string name="haptic_profile_soft">Stock Soft</string>
+    <string name="haptic_profile_richtap">OP12 RichTap</string>
+    <string name="haptic_profile_crisp">OP12 Crisp</string>
+    <string name="haptic_profile_gentle">OP12 Gentle</string>
+    <string name="haptic_profile_op13crisp">OP13 Crisp</string>
+    <string name="haptic_profile_op13gentle">OP13 Gentle</string>
 
     <!-- Gaming category -->
     <string name="gaming_category_title">Gaming</string>
