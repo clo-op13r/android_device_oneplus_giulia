@@ -19,8 +19,10 @@ package org.lineageos.device.settings;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
+import android.os.SystemProperties;
 import android.os.UserHandle;
 import android.util.Log;
+import androidx.preference.PreferenceManager;
 
 public class BootCompletedReceiver extends BroadcastReceiver {
     private static final String TAG = "BootCompletedReceiver";
@@ -35,6 +37,13 @@ public class BootCompletedReceiver extends BroadcastReceiver {
                 DeviceSettings.restoreSliderStates(context);
             } catch (Exception e) {
                 Log.e(TAG, "Failed to restore slider states", e);
+            }
+            try {
+                String hapticProfile = PreferenceManager.getDefaultSharedPreferences(context)
+                        .getString("haptic_profile", Constants.HAPTIC_PROFILE_DEFAULT);
+                SystemProperties.set(Constants.PROP_HAPTIC_PROFILE, hapticProfile);
+            } catch (Exception e) {
+                Log.e(TAG, "Failed to restore haptic profile", e);
             }
         }
 
