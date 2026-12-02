@@ -16,7 +16,7 @@
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="device_title">OnePlus Settings</string>
-    <string name="device_summary">Extra settings for OnePlus 13</string>
+    <string name="device_summary">Extra settings for OnePlus 13R</string>
 
     <!-- Notification slider -->
     <string name="notification_slider_category_title">Alert slider</string>
@@ -77,30 +77,7 @@
     <string name="night_charging_title">Night mode</string>
     <string name="night_charging_summary">Limit charging current to 1.5A</string>
 
-    <!-- Bypass chargings -->
-    <string name="bypass_charging_category_title" translatable="false">@string/bypass_charging_title</string>
-    <string name="bypass_charging_title">Bypass charging</string>
-    <string name="bypass_charging_summary">Supply power directly to the phone</string>
-    <string name="bypass_charging_info_title">Bypass charging supplies power directly to the board, instead of the battery, helping to reduce device heat, when running demanding applications like games.</string>
-    <string name="bypass_charging_unavailable">Bypass charging is not supported on this device</string>
-    <string name="bypass_charging_enabled">Enabled</string>
-    <string name="bypass_charging_disabled">Disabled</string>
-    <string name="bypass_charging_error">It was not possible to change Bypass Charging status. Please, try again later.</string>
-    <string name="bypass_charging_target_title">Target level</string>
-    <string name="bypass_charging_target_summary">Battery will charge until it reaches target level, then bypass charging will be activated.</string>
-    <string name="bypass_charging_waiting">Waiting for target level</string>
-    <string name="bypass_charging_waiting_for_target">Waiting to reach %d%%</string>
-    <string name="bypass_charging_waiting_for_app">Waiting to reach %2$d%% for %1$s</string>
-    <string name="bypass_charging_waiting_for_app_fallback">Waiting to reach %d%% for app</string>
-    <string name="bypass_charging_progress">Charging: %1$d%% / %2$d%%</string>
-    <string name="bypass_charging_progress_for_app">Charging for %3$s: %1$d%% / %2$d%%</string>
-    <string name="bypass_charging_progress_for_app_fallback">Charging for app: %1$d%% / %2$d%%</string>
-    <string name="bypass_charging_app_picker_title">Auto-enable bypass charging for the following apps</string>
-    <string name="add_bypass_charging_package_title">Add app to the bypass list</string>
-    <string name="bypass_app_monitor_title">Bypass charging monitor service</string>
-    <string name="bypass_app_monitor_desc">Checking if bypass charging should be enabled for currently active app</string>
-    <!-- Bypass notification text -->
-    <string name="bypass_notif_idle">Status: idle</string>
+
     <!-- Global ON -->
     <string name="bypass_notif_global_on">
     Status: on&#10;Bypass mode: global

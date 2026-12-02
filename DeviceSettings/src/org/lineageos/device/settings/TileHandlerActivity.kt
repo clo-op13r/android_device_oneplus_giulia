@@ -23,8 +23,6 @@ import android.os.Bundle
 import android.provider.Settings
 import android.service.quicksettings.TileService
 import android.util.Log
-import org.lineageos.device.settings.bypasschrg.BypassChargingActivity
-import org.lineageos.device.settings.bypasschrg.BypassChargingTile
 import org.lineageos.device.settings.display.HbmTile
 import org.lineageos.device.settings.display.PwmTile
 
@@ -77,7 +75,6 @@ class TileHandlerActivity : Activity() {
         private const val TAG = "TileHandlerActivity"
 
         private val TILE_ACTIVITY_MAP = mapOf(
-            BypassChargingTile::class.java.name to BypassChargingActivity::class.java,
             HbmTile::class.java.name to DeviceSettingsActivity::class.java,
             PwmTile::class.java.name to DeviceSettingsActivity::class.java,
         )

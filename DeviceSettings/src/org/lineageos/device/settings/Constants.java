@@ -98,19 +98,6 @@ public class Constants {
     public static final String NODE_ONEPULSE_PWM = "/sys/kernel/oplus_display/pwm_onepulse";
     public static final String KEY_ONEPULSE_PWM = "onepulse_pwm";
 
-    /* Bypass Charging */
-    public static final String NODE_BYPASS_CHARGING = "/sys/class/oplus_chg/battery/mmi_charging_enable";
-    public static final String KEY_BYPASS_CHARGING = "bypass_charging";
-    public static final String KEY_BYPASS_CHARGING_TARGET = "bypass_charging_target";
-    public static final String KEY_BYPASS_CHARGING_APPS = "bypass_charging_apps";
-
-    public static final int BYPASS_OFF = 0;
-    public static final int BYPASS_WAITING = 1;
-    public static final int BYPASS_ON = 2;
-
-    public static final int BYPASS_TARGET_MIN = 1;
-    public static final int BYPASS_TARGET_MAX = 99;
-    public static final int BYPASS_TARGET_DEFAULT = BYPASS_TARGET_MIN;
 
     /* Fast charging current cap */
     public static final String NODE_FAST_CHARGING = "/sys/class/oplus_chg/battery/cool_down";

@@ -55,7 +55,6 @@ private const val KEY_SHOW_HBM_WARNING = "hbm_warning"
 @Composable
 fun MainScreen(
     contentPadding: PaddingValues,
-    onOpenBypass: () -> Unit,
 ) {
     val context = LocalContext.current
     val prefs = remember { defaultPrefs(context) }
@@ -382,14 +381,6 @@ fun MainScreen(
         }
 
         PreferenceGroup(title = stringResource(R.string.battery_category_title)) {
-            item {
-                ClickablePreference(
-                    title = stringResource(R.string.bypass_charging_title),
-                    summary = stringResource(R.string.bypass_charging_summary),
-                    customIcon = { PrefIcon(R.drawable.ic_bypass_charging) },
-                    onClick = onOpenBypass,
-                )
-            }
             item {
                 SwitchPreference(
                     title = stringResource(R.string.fast_charging_title),
