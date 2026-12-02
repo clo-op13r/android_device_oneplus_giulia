@@ -33,7 +33,7 @@ public class Constants {
     public static final boolean DEBUG = true;
 
     // Device name prop
-    public static final String PROP_DEVICE_CODENAME = "ro.alpha.device";
+    public static final String PROP_DEVICE_CODENAME = "ro.product.device";
 
     /* Alert Slider */
     public static final String NODE_SLIDER_STATE = "/proc/tristatekey/tri_state";
@@ -160,8 +160,8 @@ public class Constants {
 
     /** Haptic profile, read live by the dodge vibrator effect lib on every effect.
      *  The default must match the effect lib and device.mk. */
-    public static final String PROP_HAPTIC_PROFILE = "persist.sys.haptic_profile";
-    public static final String HAPTIC_PROFILE_DEFAULT = "op13crisp";
+    public static final String PROP_HAPTIC_PROFILE = "debug.haptic_profile";
+    public static final String HAPTIC_PROFILE_DEFAULT = "default";
 
     /** Panel test-TE counter: real DDIC self-refresh rate (LTPO). Write "1" to
      *  enable the irq (done at boot by DeviceSettingsService); reads return the

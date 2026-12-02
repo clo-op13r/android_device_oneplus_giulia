@@ -372,6 +372,7 @@ fun MainScreen(
                     value = hapticProfile,
                     onValueChange = { profile ->
                         SystemProperties.set(Constants.PROP_HAPTIC_PROFILE, profile)
+                        prefs.edit().putString("haptic_profile", profile).apply()
                         hapticProfile = profile
                         Log.i(TAG, "Haptic profile set to $profile")
                     },
