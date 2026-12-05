@@ -113,8 +113,7 @@ fun MainScreen(
         mutableStateOf(prefs.getBoolean(Constants.KEY_SUNLIGHT_BOOST, true))
     }
     var aodMode by remember { mutableStateOf(aodController.mode) }
-    var fastOn by remember { mutableStateOf(fastCharge.isFastChargingEnabled) }
-    var nightOn by remember { mutableStateOf(fastCharge.isNightModeEnabled) }
+    var chargingSpeed by remember { mutableStateOf(fastCharge.chargingSpeedMode) }
     var hapticProfile by remember {
         mutableStateOf(
             SystemProperties.get(Constants.PROP_HAPTIC_PROFILE, Constants.HAPTIC_PROFILE_DEFAULT)
@@ -188,8 +187,7 @@ fun MainScreen(
         syncHbmPwm()
         sunlight = prefs.getBoolean(Constants.KEY_SUNLIGHT_BOOST, true)
         if (fastSupported) {
-            fastOn = fastCharge.isFastChargingEnabled
-            nightOn = fastCharge.isNightModeEnabled
+            chargingSpeed = fastCharge.chargingSpeedMode
         }
         aodMode = aodController.mode
     }
@@ -391,37 +389,21 @@ fun MainScreen(
                 )
             }
             item {
-                SwitchPreference(
-                    title = stringResource(R.string.fast_charging_title),
-                    summary = stringResource(R.string.fast_charging_summary),
-                    checked = fastOn,
+                IconListPreference(
+                    title = stringResource(R.string.charging_speed_title),
+                    options = arrayOptions(
+                        context,
+                        R.array.charging_speed_entries,
+                        R.array.charging_speed_values,
+                    ),
+                    value = chargingSpeed,
                     enabled = fastSupported,
-                    customIcon = { PrefIcon(R.drawable.ic_fast_charging) },
-                    onCheckedChange = { enable ->
-                        fastCharge.setFastChargingEnabled(enable)
-                        fastOn = enable
-                        Log.i(
-                            TAG,
-                            "Fast charging " + if (enable) "enabled (SuperVOOC 100W)" else "disabled",
-                        )
+                    onValueChange = { mode ->
+                        fastCharge.setChargingSpeedMode(mode)
+                        chargingSpeed = mode
+                        Log.i(TAG, "Charging speed set to $mode")
                     },
-                )
-            }
-            item {
-                SwitchPreference(
-                    title = stringResource(R.string.night_charging_title),
-                    summary = stringResource(R.string.night_charging_summary),
-                    checked = nightOn,
-                    enabled = fastSupported && !fastOn,
-                    customIcon = { PrefIcon(R.drawable.ic_night_charging) },
-                    onCheckedChange = { enable ->
-                        fastCharge.setNightModeEnabled(enable)
-                        nightOn = enable
-                        Log.i(
-                            TAG,
-                            "Night charging " + if (enable) "enabled" else "disabled",
-                        )
-                    },
+                    icon = R.drawable.ic_charging_speed,
                 )
             }
         }
