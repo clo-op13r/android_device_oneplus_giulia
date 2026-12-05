@@ -1,5 +1,5 @@
 ## All proprietary files from this list, unless pinned and noted otherwise,
-## are from OnePlus 13R (CPH2691_16.0.10.600(EX01)).
+## are from OnePlus 13R (CPH2691_17.0.0.105(EX01)).
 
 # Current blobs with deps disabled:
 # com.oplus.node.mvgsat, com.oplus.node.sstabphoto, com.qti.node.dewarp, com.qti.chi.override, libcamximageformatutils, libchifeature2 depends on multiple versions of the same aidl_interface: android.hardware.graphics.allocator-V1-ndk, android.hardware.graphics.allocator-V2-ndk-source
@@ -120,6 +120,7 @@ odm/etc/camera/config/oplus_camera_preview_decision_config.json
 odm/etc/camera/config/oplus_preview_decision_params.json
 odm/etc/camera/config/pickref_params.xml
 odm/etc/camera/config/quick_visibility_white_list
+odm/etc/camera/cfr_bin/CFR_s5kjn5_giulia.bin
 odm/etc/camera/config/s5kjn5_giulia
 odm/etc/camera/config/video_beauty_default_config
 odm/etc/camera/facerestore/InitParams.json
@@ -895,6 +896,7 @@ odm/lib64/libQnnHtpV75CalculatorStub.so
 odm/lib64/libQnnHtpV75Stub.so
 odm/lib64/libQnnSaver.so
 odm/lib64/libQnnSystem.so
+odm/lib64/libaiboost.so
 odm/lib64/libhta_hexagon_runtime_snpe.so
 
 # NFC
@@ -904,7 +906,6 @@ odm/etc/nfc/sn220u.bin_sn220tu_fw_01_01_45:vendor/firmware/sn220u.bin
 
 # OPLUS Display
 odm/bin/hw/vendor.oplus.hardware.displaypanelfeature-service
-odm/bin/cwb_utils_aidl
 odm/etc/display/cwb_weightspos.json
 odm/etc/init/vendor.oplus.hardware.displaypanelfeature-service.rc
 odm/etc/vintf/manifest/manifest_displaycolorfeature_aidl.xml
@@ -966,6 +967,7 @@ odm/firmware/tp/23868/libaifilm.so
 odm/firmware/tp/23868/model.tflite
 odm/firmware/tp/23869/libaifilm.so
 odm/firmware/tp/23869/model.tflite
+odm/lib64/libtensorflowlite_oplus.so
 
 
 # VPU firmware
