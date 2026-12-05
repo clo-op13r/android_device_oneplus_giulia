@@ -259,4 +259,17 @@
         <item>high</item>
         <item>low</item>
     </string-array>
+
+    <string-array name="charging_speed_entries" translatable="false">
+        <item>@string/charging_speed_night</item>
+        <item>@string/charging_speed_default</item>
+        <item>@string/charging_speed_fast</item>
+    </string-array>
+
+    <string-array name="charging_speed_values" translatable="false">
+        <item>night</item>
+        <item>default</item>
+        <item>fast</item>
+    </string-array>
+
 </resources>
