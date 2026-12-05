@@ -169,6 +169,17 @@ public class DeviceSettingsService extends Service {
         }
     }
 
+    private void disableTestTe() {
+        try {
+            if (FileUtils.isFileWritable(Constants.NODE_TEST_TE)) {
+                FileUtils.writeLine(Constants.NODE_TEST_TE, "0");
+                if (Constants.DEBUG) Log.i(TAG, "Test-TE counter disabled");
+            }
+        } catch (Exception e) {
+            Log.e(TAG, "Failed to disable test-TE counter", e);
+        }
+    }
+
     private void initializeGameBar() {
         if (Constants.DEBUG) Log.i(TAG, "Initializing GameBar");
         try {
@@ -253,6 +264,8 @@ public class DeviceSettingsService extends Service {
     private void handleScreenOff() {
         if (Constants.DEBUG) Log.i(TAG, "Screen OFF");
 
+        disableTestTe();
+
         try {
             GameBar.getInstance(this).hide();
             Intent svc = new Intent(this, GameBarMonitorService.class);
@@ -278,6 +291,8 @@ public class DeviceSettingsService extends Service {
 
     private void handleScreenOn() {
         if (Constants.DEBUG) Log.i(TAG, "Screen ON");
+
+        initializeTestTe();
 
         try {
             var prefs = PreferenceManager.getDefaultSharedPreferences(this);
