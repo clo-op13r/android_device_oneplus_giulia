@@ -27,6 +27,7 @@ import org.lineageos.device.settings.bypasschrg.BypassChargingActivity
 import org.lineageos.device.settings.bypasschrg.BypassChargingTile
 import org.lineageos.device.settings.display.HbmTile
 import org.lineageos.device.settings.display.PwmTile
+import org.lineageos.device.settings.fastcharge.ChargingSpeedTile
 
 class TileHandlerActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -80,6 +81,7 @@ class TileHandlerActivity : Activity() {
             BypassChargingTile::class.java.name to BypassChargingActivity::class.java,
             HbmTile::class.java.name to DeviceSettingsActivity::class.java,
             PwmTile::class.java.name to DeviceSettingsActivity::class.java,
+            ChargingSpeedTile::class.java.name to DeviceSettingsActivity::class.java,
         )
     }
 }
