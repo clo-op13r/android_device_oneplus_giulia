@@ -25,6 +25,8 @@ import android.util.Log;
 import androidx.annotation.Nullable;
 import androidx.preference.PreferenceManager;
 
+import org.lineageos.device.settings.bypasschrg.BypassChargingController;
+import org.lineageos.device.settings.bypasschrg.BypassChargingManager;
 import org.lineageos.device.settings.display.AodBrightnessController;
 import org.lineageos.device.settings.display.DisplayModeController;
 import org.lineageos.device.settings.display.HbmController;
@@ -72,6 +74,7 @@ public class DeviceSettingsService extends Service {
     // ===== Initialization =====
 
     private void initializeSubsystems() {
+        initializeBypassCharging();
         initializeFastCharging();
         initializePwm();
         initializeTestTe();
@@ -112,6 +115,18 @@ public class DeviceSettingsService extends Service {
         }
     }
 
+
+    private void initializeBypassCharging() {
+        if (Constants.DEBUG) Log.i(TAG, "Initializing BypassCharging");
+        try {
+            BypassChargingController controller = BypassChargingController.getInstance(this);
+            controller.reconcileHardwareState();
+            BypassChargingManager.notifyStateChanged(this, controller.getState());
+            if (Constants.DEBUG) Log.i(TAG, "BypassCharging initialized");
+        } catch (Exception e) {
+            Log.e(TAG, "Failed to initialize BypassCharging", e);
+        }
+    }
 
     private void initializeFastCharging() {
         if (Constants.DEBUG) Log.i(TAG, "Initializing FastCharging");
@@ -243,6 +258,12 @@ public class DeviceSettingsService extends Service {
     private void handlePowerConnected() {
         if (Constants.DEBUG) Log.i(TAG, "Power CONNECTED");
 
+        try {
+            BypassChargingController.getInstance(this).handlePowerConnected();
+        } catch (Exception e) {
+            Log.e(TAG, "Failed to handle power connected", e);
+        }
+
 
         try {
             FastChargeController.getInstance(this).restore();
@@ -253,6 +274,12 @@ public class DeviceSettingsService extends Service {
 
     private void handlePowerDisconnected() {
         if (Constants.DEBUG) Log.i(TAG, "Power DISCONNECTED");
+
+        try {
+            BypassChargingController.getInstance(this).handlePowerDisconnected();
+        } catch (Exception e) {
+            Log.e(TAG, "Failed to handle power disconnected", e);
+        }
 
         // Re-enable charging in the kernel: the vote survives replug, so a stale
         // "charging disabled" would silently prevent charging on the next connect
