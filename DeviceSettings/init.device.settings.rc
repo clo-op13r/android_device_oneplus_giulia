@@ -22,3 +22,9 @@ on boot
     # HbmController only, 120 while HBM is on and 0 on release
     chown system system /sys/kernel/oplus_display/min_fps
     chmod 0664 /sys/kernel/oplus_display/min_fps
+
+# The QTI post-boot script (started on sys.boot_completed) rewrites the CPU
+# governors and builds zram0. Expose its completion as a system prop so the
+# kernel manager's boot restore can run after it instead of racing it.
+on property:vendor.post_boot.parsed=1
+    setprop sys.device_settings.post_boot_done 1
