@@ -115,12 +115,11 @@ public class DeviceSettingsService extends Service {
         }
     }
 
+
     private void initializeBypassCharging() {
         if (Constants.DEBUG) Log.i(TAG, "Initializing BypassCharging");
         try {
             BypassChargingController controller = BypassChargingController.getInstance(this);
-            // The kernel charging vote does not survive a reboot (and a stale vote can
-            // survive an app crash), so sync the hardware with the persisted state first
             controller.reconcileHardwareState();
             BypassChargingManager.notifyStateChanged(this, controller.getState());
             if (Constants.DEBUG) Log.i(TAG, "BypassCharging initialized");
@@ -259,12 +258,12 @@ public class DeviceSettingsService extends Service {
     private void handlePowerConnected() {
         if (Constants.DEBUG) Log.i(TAG, "Power CONNECTED");
 
-        // Notify BypassChargingController
         try {
             BypassChargingController.getInstance(this).handlePowerConnected();
         } catch (Exception e) {
             Log.e(TAG, "Failed to handle power connected", e);
         }
+
 
         try {
             FastChargeController.getInstance(this).restore();
@@ -276,14 +275,15 @@ public class DeviceSettingsService extends Service {
     private void handlePowerDisconnected() {
         if (Constants.DEBUG) Log.i(TAG, "Power DISCONNECTED");
 
-        // Re-enable charging in the kernel: the vote survives replug, so a stale
-        // "charging disabled" would silently prevent charging on the next connect
-        // if this app were not running then. Global prefs are kept for next connect.
         try {
             BypassChargingController.getInstance(this).handlePowerDisconnected();
         } catch (Exception e) {
             Log.e(TAG, "Failed to handle power disconnected", e);
         }
+
+        // Re-enable charging in the kernel: the vote survives replug, so a stale
+        // "charging disabled" would silently prevent charging on the next connect
+        // if this app were not running then. Global prefs are kept for next connect.
 
         // USER_VOTER survives unplug, so clear the session boost and re-apply the
         // persisted cap now for the next plug
