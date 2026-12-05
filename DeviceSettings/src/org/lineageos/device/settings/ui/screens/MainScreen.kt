@@ -16,6 +16,7 @@
  */
 package org.lineageos.device.settings.ui.screens
 
+import android.content.Intent
 import android.os.SystemProperties
 import android.util.Log
 import androidx.compose.foundation.layout.PaddingValues
@@ -32,6 +33,8 @@ import com.android.axion.compose.preferences.SwitchPreference
 import org.lineageos.device.settings.Constants
 import org.lineageos.device.settings.DeviceSettings
 import org.lineageos.device.settings.R
+import org.lineageos.device.settings.bypasschrg.BypassChargingActivity
+import org.lineageos.device.settings.bypasschrg.BypassChargingController
 import org.lineageos.device.settings.display.AodBrightnessController
 import org.lineageos.device.settings.display.DisplayModeController
 import org.lineageos.device.settings.display.HbmController
@@ -55,7 +58,6 @@ private const val KEY_SHOW_HBM_WARNING = "hbm_warning"
 @Composable
 fun MainScreen(
     contentPadding: PaddingValues,
-    onOpenBypass: () -> Unit,
 ) {
     val context = LocalContext.current
     val prefs = remember { defaultPrefs(context) }
@@ -63,6 +65,7 @@ fun MainScreen(
     val hbmController = remember { HbmController.getInstance(context) }
     val pwmController = remember { PwmController.getInstance(context) }
     val aodController = remember { AodBrightnessController.getInstance(context) }
+    val bypassCharging = remember { BypassChargingController.getInstance(context) }
     val fastCharge = remember { FastChargeController.getInstance(context) }
     val sunlightBoost = remember { SunlightBoostController.getInstance(context) }
 
@@ -105,6 +108,7 @@ fun MainScreen(
     val pwmWritable = FileUtils.isFileWritable(Constants.NODE_ONEPULSE_PWM)
     val hbmWritable = FileUtils.isFileWritable(Constants.NODE_HBM)
     val aodPresent = FileUtils.isFileWritable(Constants.NODE_AOD_LIGHT_MODE)
+    val bypassSupported = bypassCharging.isBypassChargingSupported
     val fastSupported = fastCharge.isSupported
 
     var pwm by remember { mutableStateOf(pwmController.isPwmEnabled) }
@@ -380,13 +384,17 @@ fun MainScreen(
         }
 
         PreferenceGroup(title = stringResource(R.string.battery_category_title)) {
-            item {
-                ClickablePreference(
-                    title = stringResource(R.string.bypass_charging_title),
-                    summary = stringResource(R.string.bypass_charging_summary),
-                    customIcon = { PrefIcon(R.drawable.ic_bypass_charging) },
-                    onClick = onOpenBypass,
-                )
+            if (bypassSupported) {
+                item {
+                    ClickablePreference(
+                        title = stringResource(R.string.bypass_charging_title),
+                        summary = stringResource(R.string.bypass_charging_summary),
+                        customIcon = { PrefIcon(R.drawable.ic_bypass_charging) },
+                        onClick = {
+                            context.startActivity(Intent(context, BypassChargingActivity::class.java))
+                        },
+                    )
+                }
             }
             item {
                 IconListPreference(

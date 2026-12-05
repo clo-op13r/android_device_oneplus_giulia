@@ -12,12 +12,10 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import org.lineageos.device.settings.ui.screens.BypassChargingScreen
 import org.lineageos.device.settings.ui.screens.MainScreen
 
 enum class DeviceSettingsDest(val route: String) {
     Main("main"),
-    Bypass("bypass"),
 }
 
 @Composable
@@ -42,11 +40,7 @@ fun DeviceSettingsApp(
             composable(DeviceSettingsDest.Main.route) {
                 MainScreen(
                     contentPadding = padding,
-                    onOpenBypass = { navController.navigate(DeviceSettingsDest.Bypass.route) },
                 )
-            }
-            composable(DeviceSettingsDest.Bypass.route) {
-                BypassChargingScreen(contentPadding = padding)
             }
         }
     }

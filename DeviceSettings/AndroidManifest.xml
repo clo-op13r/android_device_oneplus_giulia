@@ -127,14 +127,6 @@
             </intent-filter>
         </provider>
 
-        <!-- BypassCharging activity -->
-        <activity android:name=".bypasschrg.BypassChargingActivity"
-            android:label="@string/bypass_charging_title"
-            android:exported="true">
-            <meta-data
-                android:name="com.android.settings.summary"
-                android:resource="@string/bypass_charging_summary" />
-        </activity>
 
         <!-- Charging boost from the SystemUI charging ring -->
         <receiver android:name=".fastcharge.FastChargeBoostReceiver"
@@ -145,25 +137,6 @@
             </intent-filter>
         </receiver>
 
-        <!-- Bypass charging manager -->
-        <service
-            android:name=".bypasschrg.BypassChargingManager"
-            android:exported="false" />
-
-        <!-- BypassCharging QS Tile -->
-        <service
-            android:name=".bypasschrg.BypassChargingTile"
-            android:label="@string/bypass_charging_title"
-            android:icon="@drawable/ic_bypass_charging"
-            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.service.quicksettings.action.QS_TILE" />
-            </intent-filter>
-            <meta-data
-                android:name="android.service.quicksettings.TOGGLEABLE_TILE"
-                android:value="true" />
-        </service>
 
         <!-- TileHandler activity -->
         <activity
@@ -211,5 +184,35 @@
                 <action android:name="android.service.quicksettings.action.QS_TILE" />
             </intent-filter>
         </service>
+        <!-- BypassCharging activity -->
+        <activity android:name=".bypasschrg.BypassChargingActivity"
+            android:label="@string/bypass_charging_title"
+            android:theme="@style/Theme.SubSettingsBase.Expressive"
+            android:exported="true">
+            <meta-data
+                android:name="com.android.settings.summary"
+                android:resource="@string/bypass_charging_summary" />
+        </activity>
+
+        <!-- Bypass charging manager -->
+        <service
+            android:name=".bypasschrg.BypassChargingManager"
+            android:exported="false" />
+
+        <!-- BypassCharging QS Tile -->
+        <service
+            android:name=".bypasschrg.BypassChargingTile"
+            android:label="@string/bypass_charging_title"
+            android:icon="@drawable/ic_bypass_charging"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.TOGGLEABLE_TILE"
+                android:value="true" />
+        </service>
+
     </application>
 </manifest>
