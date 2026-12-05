@@ -33,6 +33,8 @@ import org.lineageos.device.settings.display.HbmController;
 import org.lineageos.device.settings.display.PwmController;
 import org.lineageos.device.settings.display.SunlightBoostController;
 import org.lineageos.device.settings.fastcharge.FastChargeController;
+import org.lineageos.device.settings.gamebar.GameBar;
+import org.lineageos.device.settings.gamebar.GameBarMonitorService;
 import org.lineageos.device.settings.utils.FileUtils;
 
 public class DeviceSettingsService extends Service {
@@ -81,6 +83,7 @@ public class DeviceSettingsService extends Service {
         initializeHbm();
         initializeSunlightBoost();
         initializeAodBrightness();
+        initializeGameBar();
     }
 
     private void initializeAodBrightness() {
@@ -166,6 +169,31 @@ public class DeviceSettingsService extends Service {
         }
     }
 
+    private void initializeGameBar() {
+        if (Constants.DEBUG) Log.i(TAG, "Initializing GameBar");
+        try {
+            var prefs = PreferenceManager.getDefaultSharedPreferences(this);
+            boolean masterEnabled = prefs.getBoolean("game_bar_enable", false);
+            boolean hasAutoApps = !TextUtils.isEmpty(
+                    prefs.getString(Constants.KEY_GAMEBAR_AUTO_APPS, ""));
+
+            if (Constants.DEBUG) Log.i(TAG, "GameBar: master=" + masterEnabled + ", autoApps=" + hasAutoApps);
+
+            if (masterEnabled) {
+                GameBar.getInstance(this).applyPreferences();
+                GameBar.getInstance(this).show();
+            }
+
+            if (masterEnabled || hasAutoApps) {
+                GameBarMonitorService.notifyStateChanged(this);
+            }
+
+            if (Constants.DEBUG) Log.i(TAG, "GameBar initialized");
+        } catch (Exception e) {
+            Log.e(TAG, "Failed to initialize GameBar", e);
+        }
+    }
+
     // ===== Receivers =====
 
     private void registerReceivers() {
@@ -225,6 +253,15 @@ public class DeviceSettingsService extends Service {
     private void handleScreenOff() {
         if (Constants.DEBUG) Log.i(TAG, "Screen OFF");
 
+        try {
+            GameBar.getInstance(this).hide();
+            Intent svc = new Intent(this, GameBarMonitorService.class);
+            stopService(svc);
+            if (Constants.DEBUG) Log.i(TAG, "GameBar stopped on screen off");
+        } catch (Exception e) {
+            Log.e(TAG, "Failed to stop GameBar on screen off", e);
+        }
+
         // Re-assert a forced AOD level before LP1 so lux_aod cannot win the
         // race. Auto mode writes nothing and leaves the level to lux_aod.
         try {
@@ -241,6 +278,20 @@ public class DeviceSettingsService extends Service {
 
     private void handleScreenOn() {
         if (Constants.DEBUG) Log.i(TAG, "Screen ON");
+
+        try {
+            var prefs = PreferenceManager.getDefaultSharedPreferences(this);
+            boolean masterEnabled = prefs.getBoolean("game_bar_enable", false);
+            boolean hasAutoApps = !TextUtils.isEmpty(
+                    prefs.getString(Constants.KEY_GAMEBAR_AUTO_APPS, ""));
+
+            if (masterEnabled || hasAutoApps) {
+                GameBarMonitorService.notifyStateChanged(this);
+                if (Constants.DEBUG) Log.i(TAG, "GameBar restarted on screen on");
+            }
+        } catch (Exception e) {
+            Log.e(TAG, "Failed to restart GameBar on screen on", e);
+        }
 
         // Sync HBM state: reconcile our preference with the node and refresh the
         // tile/switch, which could otherwise show a stale state.

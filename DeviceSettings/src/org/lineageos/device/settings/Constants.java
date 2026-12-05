@@ -213,4 +213,7 @@ public class Constants {
     public static final String KEY_REFRESH_RATE_APPS = "refresh_rate_apps";
     /** 0 = auto: leave the system refresh rate settings untouched */
     public static final int REFRESH_RATE_DEFAULT = 0;
+
+    /** GameBar auto-enable package list */
+    public static final String KEY_GAMEBAR_AUTO_APPS = "gamebar_auto_apps";
 }
