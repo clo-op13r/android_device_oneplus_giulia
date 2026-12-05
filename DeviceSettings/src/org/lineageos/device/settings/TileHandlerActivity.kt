@@ -25,6 +25,7 @@ import android.service.quicksettings.TileService
 import android.util.Log
 import org.lineageos.device.settings.display.HbmTile
 import org.lineageos.device.settings.display.PwmTile
+import org.lineageos.device.settings.fastcharge.ChargingSpeedTile
 
 class TileHandlerActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -77,6 +78,7 @@ class TileHandlerActivity : Activity() {
         private val TILE_ACTIVITY_MAP = mapOf(
             HbmTile::class.java.name to DeviceSettingsActivity::class.java,
             PwmTile::class.java.name to DeviceSettingsActivity::class.java,
+            ChargingSpeedTile::class.java.name to DeviceSettingsActivity::class.java,
         )
     }
 }

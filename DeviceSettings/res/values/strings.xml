@@ -280,4 +280,14 @@
     <string name="on">On</string>
     <string name="off">Off</string>
 
+    <!-- Charging speed -->
+    <string name="charging_speed_title">Charging speed</string>
+    <string name="charging_speed_summary">Configure charging speed limit</string>
+    <string name="charging_speed_default">Default (40W)</string>
+    <string name="charging_speed_fast">Fast charge (100W)</string>
+    <string name="charging_speed_night">Night mode (10W)</string>
+    <string name="charging_speed_option_night">Night (10W)</string>
+    <string name="charging_speed_option_default">Default (40W)</string>
+    <string name="charging_speed_option_fast">Fast (100W)</string>
+
 </resources>
