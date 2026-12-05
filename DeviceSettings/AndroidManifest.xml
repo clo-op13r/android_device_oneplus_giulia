@@ -214,5 +214,15 @@
                 android:value="true" />
         </service>
 
+        <activity android:name=".kernel.KernelManagerActivity"
+            android:label="@string/kernel_manager_title"
+            android:theme="@style/Theme.SubSettingsBase.Expressive"
+            android:exported="false" />
+
+        <activity android:name=".kernel.CoreControlActivity"
+            android:label="@string/kernel_core_control_title"
+            android:theme="@style/Theme.SubSettingsBase.Expressive"
+            android:exported="false" />
+
     </application>
 </manifest>

@@ -41,6 +41,7 @@ import org.lineageos.device.settings.display.HbmController
 import org.lineageos.device.settings.display.PwmController
 import org.lineageos.device.settings.display.SunlightBoostController
 import org.lineageos.device.settings.fastcharge.FastChargeController
+import org.lineageos.device.settings.kernel.KernelManagerActivity
 import org.lineageos.device.settings.ui.IconListPreference
 import org.lineageos.device.settings.ui.OnResume
 import org.lineageos.device.settings.ui.PrefIcon
@@ -412,6 +413,16 @@ fun MainScreen(
                         Log.i(TAG, "Charging speed set to $mode")
                     },
                     icon = R.drawable.ic_charging_speed,
+                )
+            }
+            item {
+                ClickablePreference(
+                    title = stringResource(R.string.kernel_manager_title),
+                    summary = stringResource(R.string.kernel_manager_summary),
+                    customIcon = { PrefIcon(R.drawable.ic_kernel_manager) },
+                    onClick = {
+                        context.startActivity(Intent(context, KernelManagerActivity::class.java))
+                    },
                 )
             }
         }
