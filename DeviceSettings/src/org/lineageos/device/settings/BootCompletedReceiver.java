@@ -24,6 +24,8 @@ import android.os.UserHandle;
 import android.util.Log;
 import androidx.preference.PreferenceManager;
 
+import org.lineageos.device.settings.kernel.KernelController;
+
 public class BootCompletedReceiver extends BroadcastReceiver {
     private static final String TAG = "BootCompletedReceiver";
 
@@ -56,6 +58,10 @@ public class BootCompletedReceiver extends BroadcastReceiver {
             } catch (Exception e) {
                 Log.e(TAG, "Failed to start DeviceSettingsService", e);
             }
+
+            // Kernel manager: re-apply saved CPU/GPU/ZRAM values once the
+            // vendor post-boot tuning is done (no-op unless Apply at boot is on).
+            KernelController.restoreOnBoot(context);
         }
     }
 }
