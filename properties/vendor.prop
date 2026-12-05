@@ -12,3 +12,6 @@ debug.sf.enable_adpf_cpu_hint=true
 
 # USB
 vendor.usb.product_string=OnePlus 13R
+
+# eSIM
+ro.vendor.oplus.radio.esim.feature=2
