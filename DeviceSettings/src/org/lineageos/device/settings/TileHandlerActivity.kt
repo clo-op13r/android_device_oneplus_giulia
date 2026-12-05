@@ -28,6 +28,8 @@ import org.lineageos.device.settings.bypasschrg.BypassChargingTile
 import org.lineageos.device.settings.display.HbmTile
 import org.lineageos.device.settings.display.PwmTile
 import org.lineageos.device.settings.fastcharge.ChargingSpeedTile
+import org.lineageos.device.settings.gamebar.GameBarSettingsActivity
+import org.lineageos.device.settings.gamebar.GameBarTileService
 
 class TileHandlerActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -82,6 +84,7 @@ class TileHandlerActivity : Activity() {
             HbmTile::class.java.name to DeviceSettingsActivity::class.java,
             PwmTile::class.java.name to DeviceSettingsActivity::class.java,
             ChargingSpeedTile::class.java.name to DeviceSettingsActivity::class.java,
+            GameBarTileService::class.java.name to GameBarSettingsActivity::class.java,
         )
     }
 }

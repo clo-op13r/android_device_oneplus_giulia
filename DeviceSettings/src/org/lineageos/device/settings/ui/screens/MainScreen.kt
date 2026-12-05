@@ -41,6 +41,7 @@ import org.lineageos.device.settings.display.HbmController
 import org.lineageos.device.settings.display.PwmController
 import org.lineageos.device.settings.display.SunlightBoostController
 import org.lineageos.device.settings.fastcharge.FastChargeController
+import org.lineageos.device.settings.gamebar.GameBarSettingsActivity
 import org.lineageos.device.settings.kernel.KernelManagerActivity
 import org.lineageos.device.settings.ui.IconListPreference
 import org.lineageos.device.settings.ui.OnResume
@@ -422,6 +423,19 @@ fun MainScreen(
                     customIcon = { PrefIcon(R.drawable.ic_kernel_manager) },
                     onClick = {
                         context.startActivity(Intent(context, KernelManagerActivity::class.java))
+                    },
+                )
+            }
+        }
+
+        PreferenceGroup(title = stringResource(R.string.gaming_category_title)) {
+            item {
+                ClickablePreference(
+                    title = stringResource(R.string.game_bar_title),
+                    summary = stringResource(R.string.game_bar_summary),
+                    customIcon = { PrefIcon(R.drawable.ic_game_bar) },
+                    onClick = {
+                        context.startActivity(Intent(context, GameBarSettingsActivity::class.java))
                     },
                 )
             }
