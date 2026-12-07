@@ -116,4 +116,22 @@
         <item name="android:windowFullscreen">false</item>
     </style>
 
+    <!-- Uniform rounded-square CPU cluster buttons in Kernel Manager -->
+    <style name="ShapeAppearance.DeviceSettings.ClusterButton" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
+    </style>
+
+    <style name="SizeOverlay.DeviceSettings.ClusterButton" parent="SizeOverlay.Material3Expressive.Button.Medium">
+        <item name="containerShapeDefault">@style/ShapeAppearance.DeviceSettings.ClusterButton</item>
+        <item name="containerShapeChecked">@style/ShapeAppearance.DeviceSettings.ClusterButton</item>
+        <item name="containerShapePressed">@style/ShapeAppearance.DeviceSettings.ClusterButton</item>
+    </style>
+
+    <style name="Widget.DeviceSettings.ClusterButton" parent="SettingsLibButtonStyle.Expressive.Tonal.Large">
+        <item name="materialSizeOverlay">@style/SizeOverlay.DeviceSettings.ClusterButton</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.DeviceSettings.ClusterButton</item>
+        <item name="cornerRadius">16dp</item>
+    </style>
+
 </resources>
