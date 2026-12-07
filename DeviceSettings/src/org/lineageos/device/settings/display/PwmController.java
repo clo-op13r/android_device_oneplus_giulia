@@ -15,6 +15,9 @@ import org.lineageos.device.settings.utils.FileUtils;
 
 public class PwmController {
     private static final String TAG = "PwmController";
+    // AA577 P 3 A0020 uses 2 (ONE_ONE_PULSE) for full-range 1-pulse across
+    // brightness and dynamic RR switches; 1 is ONE_EIGHTEEN_PULSE (>1162 bl only).
+    private static final String VALUE_ONEPULSE_ON = "2";
     private static PwmController sInstance;
     private final Context mContext;
     private final SharedPreferences mSharedPrefs;
@@ -36,7 +39,7 @@ public class PwmController {
         // the preference is only a fallback while the node is unreadable
         String value = FileUtils.readLineTrimmed(Constants.NODE_ONEPULSE_PWM);
         if (value != null) {
-            return "1".equals(value);
+            return VALUE_ONEPULSE_ON.equals(value) || "1".equals(value);
         }
         return mSharedPrefs.getBoolean(Constants.KEY_ONEPULSE_PWM, false);
     }
@@ -104,7 +107,7 @@ public class PwmController {
      * Kernel can refuse (e.g. hbm_max still active) with -EFAULT; treat that as failure.
      */
     private boolean setPwm(boolean enable) {
-        String want = enable ? "1" : "0";
+        String want = enable ? VALUE_ONEPULSE_ON : "0";
         if (!FileUtils.writeLine(Constants.NODE_ONEPULSE_PWM, want)) {
             Log.w(TAG, "PWM sysfs write failed (enable=" + enable + ")");
             return false;
