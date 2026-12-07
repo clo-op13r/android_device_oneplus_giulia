@@ -1,5 +1,5 @@
 ## All proprietary files from this list, unless pinned and noted otherwise,
-## are from OnePlus 13R (CPH2691_17.0.0.105(EX01)).
+## are from OnePlus 13R (CPH2691_17.0.0.105(EX01)) and OnePlus Ace 5 (PKG110_17.0.0.105(CN01)).
 
 # Current blobs with deps disabled:
 # com.oplus.node.mvgsat, com.oplus.node.sstabphoto, com.qti.node.dewarp, com.qti.chi.override, libcamximageformatutils, libchifeature2 depends on multiple versions of the same aidl_interface: android.hardware.graphics.allocator-V1-ndk, android.hardware.graphics.allocator-V2-ndk-source
@@ -77,42 +77,59 @@ odm/etc/oprec_audrec_params/oprec_record_ID9_HE.txt
 
 # Camera
 odm/bin/hw/vendor.oplus.hardware.cammidasservice-V1-service
-odm/etc/camera/config/camera_unit_config
-odm/etc/camera/config/camera_unit_feature_config.protobuf
+odm/etc/camera/config/camera_unit_config:odm/giulia/etc/camera/config/camera_unit_config
+odm/etc/camera/config/camera_unit_config:odm/giuliacn/etc/camera/config/camera_unit_config
+odm/etc/camera/config/camera_unit_feature_config.protobuf:odm/giulia/etc/camera/config/camera_unit_feature_config.protobuf
+odm/etc/camera/config/camera_unit_feature_config.protobuf:odm/giuliacn/etc/camera/config/camera_unit_feature_config.protobuf
 odm/etc/camera/config/imx355
 odm/etc/camera/config/imx480
 odm/etc/camera/config/imx906
-odm/etc/camera/config/oplus_camera_algo_switch_config
-odm/etc/camera/config/oplus_camera_algo_traversal_config.json
-odm/etc/camera/config/oplus_camera_aps_config
-odm/etc/camera/config/oplus_camera_config
-odm/etc/camera/config/oplus_camera_preview_decision_config.json
-odm/etc/camera/config/oplus_preview_decision_params.json
+odm/etc/camera/config/oplus_camera_algo_switch_config:odm/giulia/etc/camera/config/oplus_camera_algo_switch_config
+odm/etc/camera/config/oplus_camera_algo_switch_config:odm/giuliacn/etc/camera/config/oplus_camera_algo_switch_config
+odm/etc/camera/config/oplus_camera_algo_traversal_config.json:odm/giulia/etc/camera/config/oplus_camera_algo_traversal_config.json
+odm/etc/camera/config/oplus_camera_algo_traversal_config.json:odm/giuliacn/etc/camera/config/oplus_camera_algo_traversal_config.json
+odm/etc/camera/config/oplus_camera_aps_config:odm/giulia/etc/camera/config/oplus_camera_aps_config
+odm/etc/camera/config/oplus_camera_aps_config:odm/giuliacn/etc/camera/config/oplus_camera_aps_config
+odm/etc/camera/config/oplus_camera_config:odm/giulia/etc/camera/config/oplus_camera_config
+odm/etc/camera/config/oplus_camera_config:odm/giuliacn/etc/camera/config/oplus_camera_config
+odm/etc/camera/config/oplus_camera_preview_decision_config.json:odm/giulia/etc/camera/config/oplus_camera_preview_decision_config.json
+odm/etc/camera/config/oplus_camera_preview_decision_config.json:odm/giuliacn/etc/camera/config/oplus_camera_preview_decision_config.json
+odm/etc/camera/config/oplus_preview_decision_params.json:odm/giulia/etc/camera/config/oplus_preview_decision_params.json
+odm/etc/camera/config/oplus_preview_decision_params.json:odm/giuliacn/etc/camera/config/oplus_preview_decision_params.json
+odm/etc/camera/config/ov02b:odm/giuliacn/etc/camera/config/ov02b
+odm/etc/camera/config/sr_params.xml:odm/giuliacn/etc/camera/config/sr_params.xml
 odm/etc/camera/config/pickref_params.xml
 odm/etc/camera/config/quick_visibility_white_list
-odm/etc/camera/cfr_bin/CFR_s5kjn5_giulia.bin
-odm/etc/camera/config/s5kjn5_giulia
-odm/etc/camera/config/video_beauty_default_config
+odm/etc/camera/cfr_bin/CFR_s5kjn5_giulia.bin:odm/giulia/etc/camera/cfr_bin/CFR_s5kjn5_giulia.bin
+odm/etc/camera/config/s5kjn5_giulia:odm/giulia/etc/camera/config/s5kjn5_giulia
+odm/etc/camera/config/video_beauty_default_config:odm/giulia/etc/camera/config/video_beauty_default_config
+odm/etc/camera/config/video_beauty_default_config:odm/giuliacn/etc/camera/config/video_beauty_default_config
 odm/etc/camera/facerestore/InitParams.json
 odm/etc/camera/tonemap/list.txt
 odm/etc/camera/AiFace.json
 odm/etc/camera/BodySeg.json
-odm/etc/camera/CameraHWConfiguration.config
-odm/etc/camera/CameraOemConfiguration.config
+odm/etc/camera/CameraHWConfiguration.config:odm/giulia/etc/camera/CameraHWConfiguration.config
+odm/etc/camera/CameraHWConfiguration.config:odm/giuliacn/etc/camera/CameraHWConfiguration.config
+odm/etc/camera/CameraOemConfiguration.config:odm/giulia/etc/camera/CameraOemConfiguration.config
+odm/etc/camera/CameraOemConfiguration.config:odm/giuliacn/etc/camera/CameraOemConfiguration.config
 odm/etc/camera/M_FaceAttribute_RGB.model
 odm/etc/camera/Vega_Attribute_Face_RGB.model
 odm/etc/camera/Vega_Detect_FaceAnimal_Gray.model
 odm/etc/camera/Vega_Track_Animals_Gray.model
 odm/etc/camera/arcsat_fusion.config
 odm/etc/camera/arcsoft_eis_configure
-odm/etc/camera/camera_engmode.xml
+odm/etc/camera/camera_engmode.xml:odm/giulia/etc/camera/camera_engmode.xml
+odm/etc/camera/camera_engmode.xml:odm/giuliacn/etc/camera/camera_engmode.xml
 odm/etc/camera/conf_tuning_params.json
 odm/etc/camera/eis_camera.vcfg
-odm/etc/camera/fwk_config.json
+odm/etc/camera/fwk_config.json:odm/giulia/etc/camera/fwk_config.json
+odm/etc/camera/fwk_config.json:odm/giuliacn/etc/camera/fwk_config.json
 odm/etc/camera/media_profiles.xml:vendor/etc/media_profiles_pineapple.xml;TRYSRCFIRST
-odm/etc/camera/mvg_sat_config.json
-odm/etc/camera/oplus_camera_algo_traversal_config.json
-odm/etc/camera/oplus_eis_camera.vcfg
+odm/etc/camera/mvg_sat_config.json:odm/giulia/etc/camera/mvg_sat_config.json
+odm/etc/camera/mvg_sat_config.json:odm/giuliacn/etc/camera/mvg_sat_config.json
+odm/etc/camera/oplus_camera_algo_traversal_config.json:odm/giulia/etc/camera/oplus_camera_algo_traversal_config.json
+odm/etc/camera/oplus_eis_camera.vcfg:odm/giulia/etc/camera/oplus_eis_camera.vcfg
+odm/etc/camera/oplus_eis_camera.vcfg:odm/giuliacn/etc/camera/oplus_eis_camera.vcfg
 odm/etc/camera/spectrum_test_data_golden
 odm/etc/init/vendor.oplus.hardware.cammidasservice-V1-service.rc
 odm/etc/vintf/manifest/manifest_oplus_camera_rfi.xml
@@ -125,36 +142,56 @@ odm/lib64/camera/components/com.oplus.node.sstabgme.so
 odm/lib64/camera/components/com.oplus.node.sstabphoto.so;DISABLE_DEPS
 odm/lib64/camera/components/com.oplus.node.sstabrealt.so
 odm/lib64/camera/awb_parameter_default.bin
-odm/lib64/camera/awb_parameter_qtech_s5kjn5_tele.bin
-odm/lib64/camera/awb_parameter_sunny_imx355.bin
-odm/lib64/camera/awb_parameter_sunny_imx480.bin
-odm/lib64/camera/awb_parameter_sunny_imx906.bin
+odm/lib64/camera/awb_parameter_qtech_s5kjn5_tele.bin:odm/giulia/lib64/camera/awb_parameter_qtech_s5kjn5_tele.bin
+odm/lib64/camera/awb_parameter_sunny_imx355.bin:odm/giulia/lib64/camera/awb_parameter_sunny_imx355.bin
+odm/lib64/camera/awb_parameter_sunny_imx355.bin:odm/giuliacn/lib64/camera/awb_parameter_sunny_imx355.bin
+odm/lib64/camera/awb_parameter_sunny_imx480.bin:odm/giulia/lib64/camera/awb_parameter_sunny_imx480.bin
+odm/lib64/camera/awb_parameter_sunny_imx480.bin:odm/giuliacn/lib64/camera/awb_parameter_sunny_imx480.bin
+odm/lib64/camera/awb_parameter_sunny_imx906.bin:odm/giulia/lib64/camera/awb_parameter_sunny_imx906.bin
+odm/lib64/camera/awb_parameter_sunny_imx906.bin:odm/giuliacn/lib64/camera/awb_parameter_sunny_imx906.bin
+odm/lib64/camera/awb_parameter_sunny_ov02b.bin:odm/giuliacn/lib64/camera/awb_parameter_sunny_ov02b.bin
 odm/lib64/camera/com.qti.sensor.imx355.so
 odm/lib64/camera/com.qti.sensor.imx480.so
 odm/lib64/camera/com.qti.sensor.imx906.so
+odm/lib64/camera/com.qti.sensor.ov02b.so
 odm/lib64/camera/com.qti.sensor.s5kjn5_giulia.so
-odm/lib64/camera/com.qti.sensormodule.qtech_s5kjn5_tele.bin
-odm/lib64/camera/com.qti.sensormodule.qtech_s5kjn5_tele_short.bin
-odm/lib64/camera/com.qti.sensormodule.sunny_imx355.bin
-odm/lib64/camera/com.qti.sensormodule.sunny_imx480.bin
-odm/lib64/camera/com.qti.sensormodule.sunny_imx906.bin
-odm/lib64/camera/com.qti.tuned.default.bin
-odm/lib64/camera/com.qti.tuned.qtech_s5kjn5_tele.bin
-odm/lib64/camera/com.qti.tuned.sunny_imx355.bin
-odm/lib64/camera/com.qti.tuned.sunny_imx480.bin
-odm/lib64/camera/com.qti.tuned.sunny_imx906.bin
+odm/lib64/camera/com.qti.sensormodule.qtech_s5kjn5_tele.bin:odm/giulia/lib64/camera/com.qti.sensormodule.qtech_s5kjn5_tele.bin
+odm/lib64/camera/com.qti.sensormodule.qtech_s5kjn5_tele_short.bin:odm/giulia/lib64/camera/com.qti.sensormodule.qtech_s5kjn5_tele_short.bin
+odm/lib64/camera/com.qti.sensormodule.sunny_imx355.bin:odm/giulia/lib64/camera/com.qti.sensormodule.sunny_imx355.bin
+odm/lib64/camera/com.qti.sensormodule.sunny_imx355.bin:odm/giuliacn/lib64/camera/com.qti.sensormodule.sunny_imx355.bin
+odm/lib64/camera/com.qti.sensormodule.sunny_imx480.bin:odm/giulia/lib64/camera/com.qti.sensormodule.sunny_imx480.bin
+odm/lib64/camera/com.qti.sensormodule.sunny_imx480.bin:odm/giuliacn/lib64/camera/com.qti.sensormodule.sunny_imx480.bin
+odm/lib64/camera/com.qti.sensormodule.sunny_imx906.bin:odm/giulia/lib64/camera/com.qti.sensormodule.sunny_imx906.bin
+odm/lib64/camera/com.qti.sensormodule.sunny_imx906.bin:odm/giuliacn/lib64/camera/com.qti.sensormodule.sunny_imx906.bin
+odm/lib64/camera/com.qti.sensormodule.sunny_ov02b.bin:odm/giuliacn/lib64/camera/com.qti.sensormodule.sunny_ov02b.bin
+odm/lib64/camera/com.qti.tuned.default.bin:odm/giulia/lib64/camera/com.qti.tuned.default.bin
+odm/lib64/camera/com.qti.tuned.default.bin:odm/giuliacn/lib64/camera/com.qti.tuned.default.bin
+odm/lib64/camera/com.qti.tuned.qtech_s5kjn5_tele.bin:odm/giulia/lib64/camera/com.qti.tuned.qtech_s5kjn5_tele.bin
+odm/lib64/camera/com.qti.tuned.sunny_imx355.bin:odm/giulia/lib64/camera/com.qti.tuned.sunny_imx355.bin
+odm/lib64/camera/com.qti.tuned.sunny_imx355.bin:odm/giuliacn/lib64/camera/com.qti.tuned.sunny_imx355.bin
+odm/lib64/camera/com.qti.tuned.sunny_imx480.bin:odm/giulia/lib64/camera/com.qti.tuned.sunny_imx480.bin
+odm/lib64/camera/com.qti.tuned.sunny_imx480.bin:odm/giuliacn/lib64/camera/com.qti.tuned.sunny_imx480.bin
+odm/lib64/camera/com.qti.tuned.sunny_imx906.bin:odm/giulia/lib64/camera/com.qti.tuned.sunny_imx906.bin
+odm/lib64/camera/com.qti.tuned.sunny_imx906.bin:odm/giuliacn/lib64/camera/com.qti.tuned.sunny_imx906.bin
+odm/lib64/camera/com.qti.tuned.sunny_ov02b.bin:odm/giuliacn/lib64/camera/com.qti.tuned.sunny_ov02b.bin
 odm/lib64/camera/fdconfigpreview.bin
 odm/lib64/camera/fdconfigpreviewlite.bin
 odm/lib64/camera/fdconfigvideo.bin
 odm/lib64/camera/fdconfigvideolite.bin
-odm/lib64/camera/libaecCustomParam_Cam0.bin
-odm/lib64/camera/libaecCustomParam_Cam1.bin
-odm/lib64/camera/libaecCustomParam_Cam2.bin
-odm/lib64/camera/libaecCustomParam_Cam3.bin
-odm/lib64/camera/libafCustomParam_Cam0.bin
+odm/lib64/camera/libaecCustomParam_Cam0.bin:odm/giulia/lib64/camera/libaecCustomParam_Cam0.bin
+odm/lib64/camera/libaecCustomParam_Cam0.bin:odm/giuliacn/lib64/camera/libaecCustomParam_Cam0.bin
+odm/lib64/camera/libaecCustomParam_Cam1.bin:odm/giulia/lib64/camera/libaecCustomParam_Cam1.bin
+odm/lib64/camera/libaecCustomParam_Cam1.bin:odm/giuliacn/lib64/camera/libaecCustomParam_Cam1.bin
+odm/lib64/camera/libaecCustomParam_Cam2.bin:odm/giulia/lib64/camera/libaecCustomParam_Cam2.bin
+odm/lib64/camera/libaecCustomParam_Cam2.bin:odm/giuliacn/lib64/camera/libaecCustomParam_Cam2.bin
+odm/lib64/camera/libaecCustomParam_Cam3.bin:odm/giulia/lib64/camera/libaecCustomParam_Cam3.bin
+odm/lib64/camera/libaecCustomParam_Cam3.bin:odm/giuliacn/lib64/camera/libaecCustomParam_Cam3.bin
+odm/lib64/camera/libafCustomParam_Cam0.bin:odm/giulia/lib64/camera/libafCustomParam_Cam0.bin
+odm/lib64/camera/libafCustomParam_Cam0.bin:odm/giuliacn/lib64/camera/libafCustomParam_Cam0.bin
 odm/lib64/camera/libafCustomParam_Cam1.bin
 odm/lib64/camera/libafCustomParam_Cam2.bin
-odm/lib64/camera/libafCustomParam_Cam3.bin
+odm/lib64/camera/libafCustomParam_Cam3.bin:odm/giulia/lib64/camera/libafCustomParam_Cam3.bin
+odm/lib64/camera/libafCustomParam_Cam3.bin:odm/giuliacn/lib64/camera/libafCustomParam_Cam3.bin
 odm/lib64/camera/libpdCustomParam_Cam0.bin
 odm/lib64/camera/revision.txt
 odm/lib64/hw/camera.oemlayer.so
@@ -549,11 +586,15 @@ vendor/firmware/CAMERA_ICP.mbn
 vendor/firmware/CAMERA_ICP.mdt
 
 # Charger firmware
-odm/firmware/fastchg/23867/charging_hyper_mode_config.txt
+odm/firmware/fastchg/23851/charging_hyper_mode_config.txt:odm/giuliacn/firmware/fastchg/23851/charging_hyper_mode_config.txt
+odm/firmware/fastchg/23851/silicon_x24_charging_hyper_mode_config.txt:odm/giuliacn/firmware/fastchg/23851/silicon_x24_charging_hyper_mode_config.txt
+odm/firmware/fastchg/charging_thermal_config_default.txt:odm/giuliacn/firmware/fastchg/charging_thermal_config_default.txt
+odm/firmware/fastchg/silicon_x24_bms_heating_config.txt:odm/giuliacn/firmware/fastchg/silicon_x24_bms_heating_config.txt
+odm/firmware/fastchg/23867/charging_hyper_mode_config.txt:odm/giulia/firmware/fastchg/23867/charging_hyper_mode_config.txt
+odm/firmware/fastchg/charging_thermal_config_default.txt:odm/giulia/firmware/fastchg/charging_thermal_config_default.txt
+odm/firmware/fastchg/smart_chg_config_table.txt:odm/giulia/firmware/fastchg/smart_chg_config_table.txt
 odm/firmware/fastchg/bms_heating_config.txt
-odm/firmware/fastchg/charging_thermal_config_default.txt
 odm/firmware/fastchg/silicon_x24_smart_chg_config_table.txt
-odm/firmware/fastchg/smart_chg_config_table.txt
 
 # Display calibration data
 my_product/vendor/etc/display_apollo_list_AA577_P_3_A0020_dsc_cmd_mode_panel.xml:vendor/etc/display_apollo_list_AA577_P_3_A0020_dsc_cmd_mode_panel.xml
@@ -758,7 +799,8 @@ odm/lib64/libQnnHtpV75Stub.so
 odm/lib64/libQnnSystem.so
 
 # NFC
-odm/etc/nfc/libnfc-mtp-SN220.conf_23867:vendor/etc/libnfc-nxp.conf
+odm/etc/nfc/libnfc-mtp-SN220.conf_23851:odm/etc/libnfc-mtp-SN220.conf_23851
+odm/etc/nfc/libnfc-mtp-SN220.conf_23867:odm/etc/libnfc-mtp-SN220.conf_23867
 odm/etc/nfc/libnfc-nci.conf_23867:vendor/etc/libnfc-nci-NXP.conf
 odm/etc/nfc/sn220u.bin_sn220tu_fw_01_01_45:vendor/firmware/sn220u.bin
 
@@ -782,22 +824,29 @@ vendor/lib64/sensors.qsh.so
 
 # Sensors configs
 my_product/etc/fusionlight_profile/fusionlight_Main_1_3.json:odm/etc/fusionlight_profile/fusionlight_Main_1_3.json
+my_product/etc/fusionlight_profile/fusionlight_Main_1_3.json:odm/giuliacn/etc/fusionlight_profile/fusionlight_Main_1_3.json
 odm/etc/sensor/config/giulia_qrd_ois_system.json
-odm/etc/sensor/config/json_list
+odm/etc/sensor/config/json_list:odm/giulia/etc/sensor/config/json_list
+odm/etc/sensor/config/json_list:odm/giuliacn/etc/sensor/config/json_list
 odm/etc/sensor/config/lanai_mtp_alsps.json
 odm/etc/sensor/config/lanai_mtp_alsps_hw_tcs3720.json
-odm/etc/sensor/config/lanai_mtp_bmp5_0.json
+odm/etc/sensor/config/lanai_mtp_bmp5_0.json:odm/giulia/etc/sensor/config/lanai_mtp_bmp5_0.json
 odm/etc/sensor/config/lanai_mtp_cct_rear.json
 odm/etc/sensor/config/lanai_mtp_freefall.json
 odm/etc/sensor/config/lanai_mtp_icm456xx_0.json
-odm/etc/sensor/config/lanai_mtp_mmc56x3x.json
+odm/etc/sensor/config/lanai_mtp_mmc56x3x.json:odm/giulia/etc/sensor/config/lanai_mtp_mmc56x3x.json
+odm/etc/sensor/config/lanai_mtp_mmc56x3x.json:odm/giuliacn/etc/sensor/config/lanai_mtp_mmc56x3x.json
 odm/etc/sensor/config/lanai_mtp_oplus_lay.json
 odm/etc/sensor/config/lanai_mtp_oplus_measurement.json
+odm/etc/sensor/config/lanai_mtp_oplus_flight_scene.json:odm/giuliacn/etc/sensor/config/lanai_mtp_oplus_flight_scene.json
+odm/etc/sensor/config/lanai_mtp_oplus_rotation_detect.json:odm/giuliacn/etc/sensor/config/lanai_mtp_oplus_rotation_detect.json
+odm/etc/sensor/config/lanai_mtp_oplus_sleep.json:odm/giuliacn/etc/sensor/config/lanai_mtp_oplus_sleep.json
 odm/etc/sensor/config/lanai_mtp_oplus_smart_prox.json
 odm/etc/sensor/config/lanai_mtp_pocket.json
 odm/etc/sensor/config/lux_aod.json
 odm/etc/sensor/config/oplus_car_motion.json
-odm/etc/sensor/sensor_config.json
+odm/etc/sensor/sensor_config.json:odm/giulia/etc/sensor/sensor_config.json
+odm/etc/sensor/sensor_config.json:odm/giuliacn/etc/sensor/sensor_config.json
 
 # Touch firmware
 odm/firmware/tp/23851/FW_S3910_BOE.img
