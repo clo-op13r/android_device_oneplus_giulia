@@ -14,6 +14,7 @@ PRODUCT_PACKAGES += \
 
 # Alert slider
 PRODUCT_PACKAGES += \
+    init.overlayfs.rc \
     tri-state-key-calibrate
 
 # Screen-off touch gestures
@@ -58,6 +59,7 @@ PRODUCT_PACKAGES += \
     FrameworksResEuicc_NA \
     FrameworksResEuicc_ROW \
     OPlusFrameworksResTarget \
+    OPlusFrameworksResTargetCN \
     OPlusGameSpaceResTarget \
     OPlusSettingsProviderResTarget \
     OPlusSettingsResTarget \

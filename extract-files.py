@@ -46,7 +46,7 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 blob_fixups: blob_fixups_user_type = {
-    'odm/etc/camera/CameraHWConfiguration.config': blob_fixup()
+    ('odm/giulia/etc/camera/CameraHWConfiguration.config', 'odm/giuliacn/etc/camera/CameraHWConfiguration.config'): blob_fixup()
         # Disable face detection AE behaviour
         .regex_replace(r'(enableSWfdForThirdCamUnit += )TRUE', r'\1FALSE')
         .regex_replace(r'(fdSupport += )TRUE;', r'\1FALSE;')
@@ -69,7 +69,7 @@ blob_fixups: blob_fixups_user_type = {
         .clear_symbol_version('remote_register_buf'),
     'vendor/etc/libnfc-nci-NXP.conf': blob_fixup()
         .regex_replace('NFC_DEBUG_ENABLED=1', 'NFC_DEBUG_ENABLED=0'),
-    'vendor/etc/libnfc-nxp.conf': blob_fixup()
+    ('odm/etc/libnfc-mtp-SN220.conf_23851', 'odm/etc/libnfc-mtp-SN220.conf_23867'): blob_fixup()
         .regex_replace('(NXPLOG_.*_LOGLEVEL)=0x03', '\\1=0x02')
         .regex_replace('NFC_DEBUG_ENABLED=1', 'NFC_DEBUG_ENABLED=0'),
     'vendor/etc/init/vendor.qti.camera.provider-service_64.rc': blob_fixup()
@@ -84,7 +84,6 @@ module = ExtractUtilsModule(
     namespace_imports=namespace_imports,
     blob_fixups=blob_fixups,
     lib_fixups=lib_fixups,
-    add_firmware_proprietary_file=True,
 )
 
 add_generated_thermal_engine_config(

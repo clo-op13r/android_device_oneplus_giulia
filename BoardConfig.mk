@@ -13,7 +13,7 @@ include device/oneplus/sm8650-common/BoardConfigCommon.mk
 DEVICE_PATH := device/oneplus/giulia
 
 # Assert
-TARGET_OTA_ASSERT_DEVICE := OP5D3BL1
+TARGET_OTA_ASSERT_DEVICE := OP5D3BL1|OP5D2BL1|giulia|giuliac
 
 # Display
 TARGET_SCREEN_DENSITY := 520
@@ -31,6 +31,9 @@ TARGET_VENDOR_PROP += $(DEVICE_PATH)/properties/vendor.prop
 
 # Recovery
 TARGET_RECOVERY_UI_MARGIN_HEIGHT := 103
+
+# SEPolicy
+BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 
 # Include the proprietary files BoardConfig.
 include vendor/oneplus/giulia/BoardConfigVendor.mk
