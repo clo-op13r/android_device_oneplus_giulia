@@ -17,6 +17,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.os.IBinder;
+import android.os.SystemProperties;
 import android.os.UserHandle;
 import android.provider.Settings;
 import android.text.TextUtils;
@@ -167,9 +168,11 @@ public class DeviceSettingsService extends Service {
     }
 
     private void initializeTestTe() {
-        // Enable the panel test-TE irq so the node reports the real DDIC
-        // self-refresh rate, consumed by the SurfaceFlinger "Show refresh rate"
-        // overlay via ro.surface_flinger.panel_refresh_rate_node
+        // Re-arm the panel test-TE irq on screen-on only while SurfaceFlinger's
+        // "Show refresh rate" overlay is active (sys.sf.panel_te=1)
+        if (!SystemProperties.getBoolean("sys.sf.panel_te", false)) {
+            return;
+        }
         try {
             if (FileUtils.isFileWritable(Constants.NODE_TEST_TE)) {
                 FileUtils.writeLine(Constants.NODE_TEST_TE, "1");

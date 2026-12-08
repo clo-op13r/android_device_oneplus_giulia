@@ -14,8 +14,8 @@ on boot
     chmod 0666 /sys/kernel/oplus_display/aod_light_mode_set
     chown system system /sys/kernel/oplus_display/write_panel_reg
     chmod 0666 /sys/kernel/oplus_display/write_panel_reg
-    # Panel test-TE counter (real DDIC refresh rate); DeviceSettingsService
-    # writes 1 at boot to enable the irq, GameBar FPS meter reads the rate
+    # Panel test-TE counter (real DDIC refresh rate); armed on demand via
+    # sys.sf.panel_te while SF RefreshRateOverlay or GameBar needs it
     chown system system /sys/kernel/oplus_display/test_te
     chmod 0664 /sys/kernel/oplus_display/test_te
     # ADFR min fps request (1 = dynamic LTPO, 120 = fixed); managed by
@@ -28,3 +28,10 @@ on boot
 # kernel manager's boot restore can run after it instead of racing it.
 on property:vendor.post_boot.parsed=1
     setprop sys.device_settings.post_boot_done 1
+
+# Arm the panel test-TE IRQ only while SurfaceFlinger's RefreshRateOverlay is polling
+on property:sys.sf.panel_te=1
+    write /sys/kernel/oplus_display/test_te 1
+
+on property:sys.sf.panel_te=0
+    write /sys/kernel/oplus_display/test_te 0
