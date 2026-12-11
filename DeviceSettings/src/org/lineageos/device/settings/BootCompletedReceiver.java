@@ -19,11 +19,13 @@ package org.lineageos.device.settings;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.os.SystemProperties;
 import android.os.UserHandle;
 import android.util.Log;
 import androidx.preference.PreferenceManager;
 
+import org.lineageos.device.settings.esim.EsimController;
 import org.lineageos.device.settings.kernel.KernelController;
 
 public class BootCompletedReceiver extends BroadcastReceiver {
@@ -47,6 +49,36 @@ public class BootCompletedReceiver extends BroadcastReceiver {
             } catch (Exception e) {
                 Log.e(TAG, "Failed to restore haptic profile", e);
             }
+            try {
+                boolean hasEuicc = context.getResources()
+                        .getIntArray(com.android.internal.R.array.non_removable_euicc_slots)
+                        .length > 0;
+                if (!hasEuicc) {
+                    PackageManager pm = context.getPackageManager();
+                    String euiccPkg = "com.google.android.euicc";
+                    if (pm.getApplicationEnabledSetting(euiccPkg)
+                            != PackageManager.COMPONENT_ENABLED_STATE_DISABLED) {
+                        pm.setApplicationEnabledSetting(
+                                euiccPkg,
+                                PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+                                0);
+                        Log.i(TAG, "Disabled " + euiccPkg + " on non-eSIM variant");
+                    }
+                }
+            } catch (IllegalArgumentException e) {
+                // EuiccGoogle not installed on this build
+            } catch (Exception e) {
+                Log.e(TAG, "Failed to update EuiccGoogle state", e);
+            }
+            Thread esimBootThread = new Thread(() -> {
+                try {
+                    EsimController.getInstance(context).restoreOnBoot();
+                } catch (Exception e) {
+                    Log.e(TAG, "Failed to restore eSIM state on boot", e);
+                }
+            }, "EsimBootRestore");
+            esimBootThread.setDaemon(true);
+            esimBootThread.start();
         }
 
         if (Intent.ACTION_BOOT_COMPLETED.equals(intent.getAction())) {

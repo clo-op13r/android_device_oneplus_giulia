@@ -39,6 +39,8 @@ android_app {
         "androidx.preference_preference",
         "kotlinx-coroutines-core",
         "kotlin-stdlib",
+        "vendor.oplus.hardware.esim-V1-java",
+        "vendor.oplus.hardware.radio-V2-java",
     ],
 
     kotlincflags: [

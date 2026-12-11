@@ -30,6 +30,7 @@ import org.lineageos.device.settings.bypasschrg.BypassChargingManager;
 import org.lineageos.device.settings.display.AodBrightnessController;
 import org.lineageos.device.settings.display.DisplayModeController;
 import org.lineageos.device.settings.display.HbmController;
+import org.lineageos.device.settings.display.LtpoController;
 import org.lineageos.device.settings.display.PwmController;
 import org.lineageos.device.settings.display.SunlightBoostController;
 import org.lineageos.device.settings.fastcharge.FastChargeController;
@@ -63,6 +64,7 @@ public class DeviceSettingsService extends Service {
     @Override
     public void onDestroy() {
         if (Constants.DEBUG) Log.i(TAG, "Service destroyed");
+        LtpoController.getInstance(this).unregisterDisplayListener();
         unregisterReceivers();
         super.onDestroy();
     }
@@ -81,6 +83,7 @@ public class DeviceSettingsService extends Service {
         initializePwm();
         initializeTestTe();
         initializeHbm();
+        initializeLtpo();
         initializeSunlightBoost();
         initializeAodBrightness();
         initializeGameBar();
@@ -105,6 +108,16 @@ public class DeviceSettingsService extends Service {
             HbmController.getInstance(this).syncState();
         } catch (Exception e) {
             Log.e(TAG, "Failed to sync HBM state at boot", e);
+        }
+    }
+
+    private void initializeLtpo() {
+        try {
+            LtpoController ltpo = LtpoController.getInstance(this);
+            ltpo.apply();
+            ltpo.registerDisplayListener();
+        } catch (Exception e) {
+            Log.e(TAG, "Failed to initialize LTPO state", e);
         }
     }
 
@@ -283,6 +296,12 @@ public class DeviceSettingsService extends Service {
             Log.e(TAG, "Failed to restore AOD brightness on screen off", e);
         }
 
+        try {
+            LtpoController.getInstance(this).onScreenOff();
+        } catch (Exception e) {
+            Log.e(TAG, "Failed to update LTPO state on screen off", e);
+        }
+
         // HBM cannot be released here: the kernel rejects hbm_max writes once the
         // panel has left DPMS_ON. Sunlight boost keeps ownership and releases it
         // after the next screen-on; the displayed state is synced on screen-on.
@@ -312,9 +331,10 @@ public class DeviceSettingsService extends Service {
         // tile/switch, which could otherwise show a stale state.
         try {
             HbmController.getInstance(this).syncState();
+            LtpoController.getInstance(this).onScreenOn();
             DisplayModeController.getInstance(this).broadcastStateChange();
         } catch (Exception e) {
-            Log.e(TAG, "Failed to sync HBM state on screen on", e);
+            Log.e(TAG, "Failed to sync display state on screen on", e);
         }
 
     }

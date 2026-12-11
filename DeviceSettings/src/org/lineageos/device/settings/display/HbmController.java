@@ -30,7 +30,7 @@ public class HbmController {
     // settings own MIN/PEAK, so back them up once per pin (a second backup would
     // save the pinned 120, which is what used to weld auto->120 when pins
     // overlapped) and put them back on release exactly as they were, unset
-    // included; adfr_min_fps goes back to 0 (LTPO).
+    // included; adfr_min_fps returns to LtpoController's configured floor.
     private static final float HBM_FRAMERATE = MAX;
     private static final String KEY_BACKUP_AUTO_BRIGHTNESS = "hbm_backup_auto_brightness";
     // Marker plus raw MIN/PEAK strings; a missing string means the setting was unset
@@ -228,25 +228,23 @@ public class HbmController {
     }
 
     /**
-     * Undo pinRefreshRate(): adfr_min_fps back to 0 (LTPO) and MIN/PEAK back to
-     * the backup, then drop it. A setting changed while pinned (e.g. from the
-     * display settings) is the user's newer choice and is left alone.
+     * Undo pinRefreshRate(): restore MIN/PEAK back to the backup, then re-apply
+     * LtpoController's adfr_min_fps and watcher. A setting changed while pinned
+     * (e.g. from the display settings) is the user's newer choice and is left alone.
      */
     private synchronized void releaseRefreshRate() {
-        FileUtils.writeLine(Constants.NODE_ADFR_MIN_FPS, "0");
-
-        if (!mSharedPrefs.getBoolean(KEY_BACKUP_REFRESH_RATE, false)) {
-            return;
+        if (mSharedPrefs.getBoolean(KEY_BACKUP_REFRESH_RATE, false)) {
+            restoreRefreshRateSetting(Settings.System.MIN_REFRESH_RATE,
+                    mSharedPrefs.getString(KEY_BACKUP_MIN_REFRESH_RATE, null));
+            restoreRefreshRateSetting(Settings.System.PEAK_REFRESH_RATE,
+                    mSharedPrefs.getString(KEY_BACKUP_PEAK_REFRESH_RATE, null));
+            mSharedPrefs.edit()
+                    .remove(KEY_BACKUP_REFRESH_RATE)
+                    .remove(KEY_BACKUP_MIN_REFRESH_RATE)
+                    .remove(KEY_BACKUP_PEAK_REFRESH_RATE)
+                    .commit();
         }
-        restoreRefreshRateSetting(Settings.System.MIN_REFRESH_RATE,
-                mSharedPrefs.getString(KEY_BACKUP_MIN_REFRESH_RATE, null));
-        restoreRefreshRateSetting(Settings.System.PEAK_REFRESH_RATE,
-                mSharedPrefs.getString(KEY_BACKUP_PEAK_REFRESH_RATE, null));
-        mSharedPrefs.edit()
-                .remove(KEY_BACKUP_REFRESH_RATE)
-                .remove(KEY_BACKUP_MIN_REFRESH_RATE)
-                .remove(KEY_BACKUP_PEAK_REFRESH_RATE)
-                .commit();
+        LtpoController.getInstance(mContext).onHbmReleased();
     }
 
     private void restoreRefreshRateSetting(String name, String backup) {
