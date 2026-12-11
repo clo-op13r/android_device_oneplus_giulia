@@ -1,0 +1,374 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Copyright (C) 2016-2023 crDroid Android Project
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="device_title">Настройки OnePlus</string>
+    <string name="device_summary">Дополнительные настройки для OnePlus 13R / Ace 5</string>
+
+    <!-- Notification slider -->
+    <string name="notification_slider_category_title">Переключатель режимов</string>
+    <string name="notification_slider_title">Настройки переключателя режимов</string>
+    <string name="notification_slider_selection_dialog_title">Действие</string>
+    <string name="notification_slider_top_position">Верхнее положение</string>
+    <string name="notification_slider_middle_position">Среднее положение</string>
+    <string name="notification_slider_bottom_position">Нижнее положение</string>
+    <string name="notification_slider_mode_total_silence">Полная тишина</string>
+    <string name="notification_slider_mode_alarms_only">Только будильники</string>
+    <string name="notification_slider_mode_priority_only">Только важные</string>
+    <string name="notification_slider_mode_none">Все</string>
+    <string name="notification_slider_usage_title">Назначение переключателя</string>
+    <string name="notification_slider_for_notification">Уведомления</string>
+    <string name="notification_slider_for_flashlight">Фонарик</string>
+    <string name="notification_slider_for_brightness">Яркость</string>
+    <string name="notification_slider_for_rotation">Ориентация экрана</string>
+    <string name="notification_slider_for_ringer">Звонок</string>
+    <string name="notification_slider_for_notification_ringer">Уведомления и звонок</string>
+    <string name="notification_slider_for_applaunch">Запуск приложения</string>
+    <string name="notification_slider_applaunch_launch">Запуск приложения</string>
+    <string name="notification_slider_app_none">Приложение не выбрано</string>
+    <string name="notification_slider_app_dialog_title">Выберите приложение</string>
+    <string name="notification_slider_app_clear">Очистить</string>
+    <string name="notification_slider_flashlight_off">Выключить</string>
+    <string name="notification_slider_flashlight_on">Включить</string>
+    <string name="notification_slider_flashlight_blink">Мигать</string>
+    <string name="notification_slider_brightness_auto">Автояркость</string>
+    <string name="notification_slider_brightness_brightest">Максимальная</string>
+    <string name="notification_slider_brightness_darkest">Минимальная</string>
+    <string name="notification_slider_rotation_auto">Автоповорот</string>
+    <string name="notification_slider_rotation_portrait">Портретная</string>
+    <string name="notification_slider_rotation_landscape_90">Ландшафтная (90°)</string>
+    <string name="notification_slider_rotation_landscape_270">Ландшафтная (270°)</string>
+    <string name="notification_slider_ringer_normal">Обычный</string>
+    <string name="notification_slider_ringer_vibrate">Вибрация</string>
+    <string name="notification_slider_ringer_silent">Без звука</string>
+
+    <!-- Vibration & Haptics -->
+    <string name="vibration_category_title">Вибрация и тактильный отклик</string>
+    <string name="haptic_profile_title">Профиль тактильного отклика</string>
+    <string name="haptic_profile_default">Стандартный (сток)</string>
+    <string name="haptic_profile_soft">Мягкий (сток)</string>
+    <string name="haptic_profile_richtap">OP12 RichTap</string>
+    <string name="haptic_profile_crisp">OP12 Чёткий</string>
+    <string name="haptic_profile_gentle">OP12 Мягкий</string>
+    <string name="haptic_profile_op13crisp">OP13 Чёткий</string>
+    <string name="haptic_profile_op13gentle">OP13 Мягкий</string>
+
+    <!-- Gaming category -->
+    <string name="gaming_category_title">Игры</string>
+    <string name="gaming_category_summary">Дополнительные настройки для геймеров</string>
+
+    <!-- Battery category -->
+    <string name="battery_category_title">Батарея</string>
+    <string name="fast_charging_title">Быстрая зарядка</string>
+    <string name="fast_charging_summary">Разрешить SuperVOOC мощностью до 80 Вт</string>
+    <string name="night_charging_title">Ночной режим</string>
+    <string name="night_charging_summary">Ограничить ток зарядки до 1,5 А</string>
+
+
+    <!-- Global ON -->
+    <string name="bypass_notif_global_on">
+        Статус: вкл.&#10;Режим обхода: глобальный
+    </string>
+    <!-- Global WAITING: args = target, current -->
+    <string name="bypass_notif_global_waiting">
+        Статус: ожидание целевого уровня&#10;Цель: %1$d%%&#10;Текущий уровень заряда: %2$d%%&#10;Режим обхода: глобальный
+    </string>
+    <!-- App list present but no bypass app in foreground -->
+    <string name="bypass_notif_waiting_app">
+        Статус: ожидание приложения&#10;Режим обхода: список приложений
+    </string>
+    <!-- App WAITING: args = appLabel, target, current -->
+    <string name="bypass_notif_app_waiting">
+        Статус: ожидание целевого уровня для %1$s&#10;Цель: %2$d%%&#10;Текущий уровень заряда: %3$d%%&#10;Режим обхода: список приложений
+    </string>
+    <!-- App ON: args = appLabel -->
+    <string name="bypass_notif_app_on">
+        Статус: вкл. для %1$s&#10;Режим обхода: список приложений
+    </string>
+    <!-- Bypass charging manager notification lines -->
+    <string name="bc_status_on">Статус: вкл.</string>
+    <string name="bc_status_waiting_for_target">Статус: ожидание целевого уровня</string>
+    <string name="bc_status_waiting_for_target_for_app">Статус: ожидание целевого уровня для %1$s</string>
+    <string name="bc_status_on_for_app">Статус: вкл. для %1$s</string>
+    <string name="bc_status_waiting_for_app">Статус: ожидание приложения</string>
+    <string name="bc_status_idle">Статус: ожидание</string>
+    <string name="bc_target_with_value">Цель: %1$d%%</string>
+    <string name="bc_current_level_with_value">Текущий уровень заряда: %1$d%%</string>
+    <string name="bc_mode_global">Режим обхода: глобальный</string>
+    <string name="bc_mode_list">Режим обхода: список приложений</string>
+
+    <!-- Bypass chargings -->
+    <string name="bypass_charging_title">Обходная зарядка</string>
+    <string name="bypass_charging_summary">Подавать питание напрямую на телефон</string>
+    <string name="bypass_charging_info_title">Обходная зарядка подаёт питание напрямую на плату, минуя аккумулятор, что помогает снизить нагрев устройства при запуске требовательных приложений, таких как игры.</string>
+    <string name="bypass_charging_unavailable">Обходная зарядка не поддерживается на этом устройстве</string>
+    <string name="bypass_charging_enabled">Включено</string>
+    <string name="bypass_charging_disabled">Отключено</string>
+    <string name="bypass_charging_error">Не удалось изменить состояние обходной зарядки. Повторите попытку позже.</string>
+    <string name="bypass_charging_target_title">Целевой уровень</string>
+    <string name="bypass_charging_target_summary">Аккумулятор будет заряжаться до достижения целевого уровня, после чего активируется обходная зарядка.</string>
+    <string name="bypass_charging_waiting">Ожидание целевого уровня</string>
+    <string name="bypass_charging_waiting_for_target">Ожидание достижения %d%%</string>
+    <string name="bypass_charging_waiting_for_app">Ожидание достижения %2$d%% для %1$s</string>
+    <string name="bypass_charging_waiting_for_app_fallback">Ожидание достижения %d%% для приложения</string>
+    <string name="bypass_charging_progress">Зарядка: %1$d%% / %2$d%%</string>
+    <string name="bypass_charging_progress_for_app">Зарядка для %3$s: %1$d%% / %2$d%%</string>
+    <string name="bypass_charging_progress_for_app_fallback">Зарядка для приложения: %1$d%% / %2$d%%</string>
+    <string name="bypass_charging_app_picker_title">Автоматически включать обходную зарядку для выбранных приложений</string>
+    <string name="add_bypass_charging_package_title">Добавить приложение в список обхода</string>
+    <string name="bypass_app_monitor_title">Служба мониторинга обходной зарядки</string>
+    <string name="bypass_app_monitor_desc">Проверка необходимости включения обходной зарядки для активного приложения</string>
+    <!-- Bypass notification text -->
+    <string name="bypass_notif_idle">Статус: ожидание</string>
+
+    <!-- Custom seekbar -->
+    <string name="custom_seekbar_reset">Сбросить по умолчанию</string>
+    <string name="custom_seekbar_value">Значение: <xliff:g id="v">%s</xliff:g></string>
+    <string name="custom_seekbar_default_value">по умолчанию</string>
+    <string name="custom_seekbar_default_value_to_set">Значение по умолчанию: <xliff:g id="v">%s</xliff:g>\nУдерживайте, чтобы применить</string>
+    <string name="custom_seekbar_default_value_is_set">Установлено значение по умолчанию</string>
+
+    <!-- GameBar -->
+    <string name="game_bar_title">GameBar</string>
+    <string name="game_bar_intro">Отображение оверлея с FPS, температурой, а также нагрузкой на CPU, GPU и память во время игры, чтобы отслеживать производительность.</string>
+    <string name="game_bar_summary">Включить системный оверлей (FPS, температура и др.)</string>
+    <string name="overlay_permission_required">Требуется разрешение на отображение поверх других окон</string>
+    <string name="overlay_permission_granted">Разрешение на отображение поверх других окон предоставлено</string>
+    <string name="overlay_permission_denied">Разрешение на отображение поверх других окон отклонено</string>
+    <string name="game_bar_tile_label">GameBar</string>
+    <string name="game_bar_tile_description">Переключить игровой оверлей</string>
+    <string name="game_bar_overlay_features_title">Функции оверлея</string>
+    <string name="game_bar_enable">Включить оверлей GameBar</string>
+    <string name="game_bar_enable_summary">Показывать показатели производительности поверх игры</string>
+    <string name="game_bar_stats_display">Отображаемые показатели</string>
+    <string name="game_bar_fps_enable">FPS</string>
+    <string name="game_bar_fps_enable_summary">Показывать текущую частоту кадров</string>
+    <string name="game_bar_fps_method_title">Метод измерения FPS</string>
+    <string name="game_bar_fps_method_select_title">Выберите метод FPS</string>
+    <string name="game_bar_fps_method_select_summary">Выбор между новым методом API (по умолчанию) и устаревшим Sysfs</string>
+    <string name="game_bar_temp_enable">Температура батареи</string>
+    <string name="game_bar_temp_enable_summary">Показывать температуру аккумулятора устройства</string>
+    <string name="game_bar_cpu_usage_enable">Нагрузка на CPU</string>
+    <string name="game_bar_cpu_usage_enable_summary">Показывать процент загрузки процессора</string>
+    <string name="game_bar_cpu_clock_enable">Частоты ядер CPU</string>
+    <string name="game_bar_cpu_clock_enable_summary">Показывать тактовую частоту каждого ядра CPU</string>
+    <string name="game_bar_cpu_temp_enable">Температура CPU</string>
+    <string name="game_bar_cpu_temp_enable_summary">Показывать температуру процессора по данным термодатчика</string>
+    <string name="game_bar_ram_enable">Использование ОЗУ</string>
+    <string name="game_bar_ram_enable_summary">Показывать объём занятой ОЗУ в МБ</string>
+    <string name="game_bar_gpu_usage_enable">Нагрузка на GPU</string>
+    <string name="game_bar_gpu_usage_enable_summary">Показывать процент загрузки графического процессора</string>
+    <string name="game_bar_gpu_clock_enable">Частота GPU</string>
+    <string name="game_bar_gpu_clock_enable_summary">Показывать текущую частоту графического процессора</string>
+    <string name="game_bar_gpu_temp_enable">Температура GPU</string>
+    <string name="game_bar_gpu_temp_enable_summary">Показывать температуру графического процессора</string>
+    <string name="game_bar_customization_title">Настройка внешнего вида</string>
+    <string name="game_bar_ui_customization">Настройка интерфейса</string>
+    <string name="game_bar_position">Позиция оверлея</string>
+    <string name="game_bar_position_summary">Выберите расположение оверлея на экране</string>
+    <string name="game_bar_reset_position">Сбросить позицию</string>
+    <string name="game_bar_reset_position_summary">Вернуть оверлей в левый верхний угол</string>
+    <string name="game_bar_split_mode">Режим компоновки</string>
+    <string name="game_bar_split_config_title">Настройка разделения</string>
+    <string name="game_bar_split_mode_summary">Выберите расположение показателей (столбцом или в строку)</string>
+    <string name="game_bar_text_size">Размер текста</string>
+    <string name="game_bar_text_size_summary">Настройка размера текста оверлея (переключите оверлей для предпросмотра)</string>
+    <string name="game_bar_background_alpha">Прозрачность фона</string>
+    <string name="game_bar_background_alpha_summary">Настройка непрозрачности фона оверлея (0–100%)</string>
+    <string name="game_bar_corner_radius">Скругление углов</string>
+    <string name="game_bar_corner_radius_summary">Настройка радиуса скругления углов оверлея</string>
+    <string name="game_bar_padding">Внутренние отступы</string>
+    <string name="game_bar_padding_summary">Настройка отступов вокруг показателей</string>
+    <string name="game_bar_item_spacing">Интервал между строками</string>
+    <string name="game_bar_item_spacing_summary">Настройка расстояния между строками показателей</string>
+    <string name="game_bar_title_color">Цвет заголовков</string>
+    <string name="game_bar_title_color_summary">Цвет подписей показателей</string>
+    <string name="game_bar_value_color">Цвет значений</string>
+    <string name="game_bar_value_color_summary">Цвет числовых значений</string>
+    <string name="game_bar_update_interval">Интервал обновления</string>
+    <string name="game_bar_update_interval_summary">Как часто оверлей обновляет значения (в миллисекундах)</string>
+    <string name="game_bar_gesture_title">Управление жестами оверлея</string>
+    <string name="game_bar_gestures">Управление жестами</string>
+    <string name="game_bar_single_tap_toggle">Переключение одиночным касанием</string>
+    <string name="game_bar_single_tap_toggle_summary">Нажмите на оверлей для переключения между вертикальным и горизонтальным видом</string>
+    <string name="game_bar_doubletap_capture">Запись логов двойным касанием</string>
+    <string name="game_bar_doubletap_capture_summary">Дважды нажмите на оверлей, чтобы начать или остановить запись логов</string>
+    <string name="game_bar_longpress_enable">Настройки по удержанию</string>
+    <string name="game_bar_longpress_enable_summary">Удерживайте оверлей, чтобы открыть настройки GameBar</string>
+    <string name="game_bar_longpress_timeout">Длительность удержания</string>
+    <string name="game_bar_longpress_timeout_summary">Время удержания до открытия настроек (в миллисекундах)</string>
+    <string name="game_bar_capture_title">Запись логов</string>
+    <string name="game_bar_data_capture">Сбор данных</string>
+    <string name="game_bar_capture_start">Начать запись</string>
+    <string name="game_bar_capture_start_summary">Начать запись FPS и показателей производительности</string>
+    <string name="game_bar_capture_stop">Остановить запись</string>
+    <string name="game_bar_capture_stop_summary">Остановить сбор данных о производительности</string>
+    <string name="game_bar_capture_export">Экспортировать логи</string>
+    <string name="game_bar_capture_export_summary">Сохранить записанные данные в CSV-файл</string>
+    <string name="game_bar_auto_enable_title">Автозапуск GameBar для приложений</string>
+    <string name="game_bar_add_packages_summary">Добавьте приложения, в которых GameBar будет включаться автоматически</string>
+    <string name="game_bar_applications">Приложения</string>
+    <string name="game_bar_position_top_left">Сверху слева</string>
+    <string name="game_bar_position_top_center">Сверху по центру</string>
+    <string name="game_bar_position_top_right">Сверху справа</string>
+    <string name="game_bar_position_bottom_left">Снизу слева</string>
+    <string name="game_bar_position_bottom_center">Снизу по центру</string>
+    <string name="game_bar_position_bottom_right">Снизу справа</string>
+    <string name="game_bar_position_draggable">Перетаскиваемый</string>
+    <string name="game_bar_split_mode_stacked">Столбцом (вертикально)</string>
+    <string name="game_bar_split_mode_side_by_side">В строку (горизонтально)</string>
+    <string name="game_bar_color_white">Белый</string>
+    <string name="game_bar_color_black">Чёрный</string>
+    <string name="game_bar_color_red">Красный</string>
+    <string name="game_bar_color_green">Зелёный</string>
+    <string name="game_bar_color_blue">Синий</string>
+    <string name="game_bar_color_yellow">Жёлтый</string>
+    <string name="game_bar_color_cyan">Голубой</string>
+    <string name="game_bar_color_magenta">Пурпурный</string>
+    <string name="game_bar_color_light_gray">Светло-серый</string>
+    <string name="game_bar_color_dark_gray">Тёмно-серый</string>
+    <string name="game_bar_update_interval_fast">500 мс (быстро)</string>
+    <string name="game_bar_update_interval_normal">1000 мс (обычно)</string>
+    <string name="game_bar_update_interval_slow">2000 мс (медленно)</string>
+    <string name="game_bar_update_interval_very_slow">3000 мс (очень медленно)</string>
+    <string name="game_bar_longpress_timeout_very_fast">500 мс (очень быстро)</string>
+    <string name="game_bar_longpress_timeout_fast">1000 мс (быстро)</string>
+    <string name="game_bar_longpress_timeout_normal">1500 мс (обычно)</string>
+    <string name="game_bar_longpress_timeout_slow">2000 мс (медленно)</string>
+
+    <!-- Display -->
+    <string name="display_category_title">Экран</string>
+
+    <!-- One-Pulse PWM (Classic) mode -->
+    <string name="onepulse_pwm_mode_title">Одноимпульсный ШИМ (One-Pulse PWM)</string>
+    <string name="onepulse_pwm_mode_summary">Включить одноимпульсный (высокочастотный) ШИМ для снижения мерцания экрана на среднем и высоком уровнях яркости</string>
+
+    <!-- HBM -->
+    <string name="hbm_title">HBM</string>
+    <string name="hbm_summary">Режим высокой яркости</string>
+    <string name="sunlight_boost_title">Автоповышение на солнце</string>
+    <string name="sunlight_boost_summary">Повышать яркость панели до пиковой под прямым солнечным светом (выше 40 000 лк), как в стоке. Отключается ниже 20 000 лк</string>
+    <string name="hbm_unavailable">Режим высокой яркости не поддерживается на этом устройстве</string>
+    <string name="hbm_warning_title">Предупреждение</string>
+    <string name="hbm_warning_summary">Режим HBM ускоряет постепенное выгорание матрицы. Используйте его только при необходимости и в течение короткого времени.\n</string>
+    <string name="hbm_btn_enable">Включить</string>
+    <string name="hbm_warning_dont_show_again">Больше не показывать это предупреждение</string>
+
+    <!-- AOD brightness (stock: adaptive from the light sensor, 10 or 50 nits) -->
+    <string name="aod_brightness_title">Яркость AOD</string>
+    <string name="aod_brightness_auto">Автоматически (по датчику освещённости)</string>
+    <string name="aod_brightness_high">Высокая (50 нит)</string>
+    <string name="aod_brightness_low">Низкая (10 нит)</string>
+
+    <!-- Refresh Rate Settings -->
+    <string name="refresh_rate_title">Частота обновления</string>
+    <string name="refresh_rate_app_title">Частота обновления для приложений</string>
+    <string name="refresh_rate_app_summary">Настройка частоты обновления для отдельных приложений</string>
+    <string name="refresh_rate_settings">Частота обновления экрана</string>
+    <string name="refresh_rate_global_title">Общая частота обновления</string>
+    <string name="refresh_rate_global_summary">Частота обновления по умолчанию для всех приложений</string>
+    <string name="refresh_rate_overrides_title">Исключения для приложений</string>
+    <string name="refresh_rate_app_title_dialog">Выберите частоту обновления</string>
+    <string name="no_app_overrides">Исключения для приложений не настроены</string>
+    <string name="ltpo_title">LTPO (адаптивная частота обновления)</string>
+    <string name="ltpo_summary">Позволяет экрану снижать частоту обновления (вплоть до 1 Гц) при отсутствии активности для экономии заряда</string>
+    <string name="ltpo_tile_label">LTPO</string>
+    <string name="ltpo_tile_description">Переключить адаптивную частоту обновления (LTPO)</string>
+    <string name="ltpo_adaptive">Адаптивная</string>
+    <string name="ltpo_fixed">Фиксированная</string>
+    <string name="refresh_rate_auto">Авто</string>
+
+    <!-- HBM/PWM/RefreshRate tile messages -->
+    <string name="hbm_unavailable_pwm_active">Активен ШИМ</string>
+    <string name="refresh_rate_locked_hbm">Зафиксировано на 120 Гц (HBM)</string>
+
+    <!-- Generic -->
+    <string name="delete">Удалить</string>
+    <string name="delete_message">Удалить выбранный элемент?</string>
+    <string name="add_app">Добавить приложение</string>
+    <string name="on">Вкл.</string>
+    <string name="off">Выкл.</string>
+
+    <!-- Charging speed -->
+    <string name="charging_speed_title">Скорость зарядки</string>
+    <string name="charging_speed_summary">Настройка ограничения мощности зарядки</string>
+    <string name="charging_speed_default">Стандартная (40 Вт)</string>
+    <string name="charging_speed_fast">Быстрая зарядка (80 Вт)</string>
+    <string name="charging_speed_night">Ночной режим (10 Вт)</string>
+    <string name="charging_speed_option_night">Ночной (10 Вт)</string>
+    <string name="charging_speed_option_default">Стандартный (40 Вт)</string>
+    <string name="charging_speed_option_fast">Быстрый (80 Вт)</string>
+
+    <!-- Kernel manager -->
+    <string name="kernel_manager_title">Менеджер ядра</string>
+    <string name="kernel_manager_summary">Настройка CPU, GPU и ZRAM</string>
+    <string name="kernel_manager_intro">Настройка пределов частот CPU и GPU, регуляторов, активных ядер и сжатого файла подкачки. Экстремальные значения могут вызвать лаги, нагрев или быстрый разряд батареи.</string>
+    <string name="kernel_manager_footer">Ограничения CPU и GPU применяются поверх системного управления питанием: действует самое строгое ограничение. Изменения сбрасываются после перезагрузки, если не включён параметр «Применять при загрузке».</string>
+    <string name="kernel_unavailable">Недоступно на этом ядре</string>
+    <string name="kernel_cluster_offline">Все ядра этого кластера отключены (Управление ядрами)</string>
+
+    <string name="kernel_cpu_category_title">CPU</string>
+    <string name="kernel_cpu_min_title">Минимальная частота</string>
+    <string name="kernel_cpu_max_title">Максимальная частота</string>
+    <string name="kernel_cpu_max_limited">%1$s · сейчас ограничено до %2$s термоконтролем / управлением питанием</string>
+    <string name="kernel_cpu_governor_title">Регулятор CPU</string>
+    <string name="kernel_core_control_title">Управление ядрами</string>
+    <string name="kernel_core_control_summary">Активно ядер: %1$d из %2$d</string>
+    <string name="kernel_core_control_intro">Отключайте отдельные ядра CPU для экономии заряда. Меньше ядер — ниже производительность. Ядро CPU 0 всегда остаётся включённым.</string>
+    <string name="kernel_core_title">CPU %1$d</string>
+    <string name="kernel_core_online">Включено</string>
+    <string name="kernel_core_offline">Отключено</string>
+    <string name="kernel_core_always_on">Всегда включено</string>
+
+    <string name="kernel_gpu_category_title">GPU</string>
+    <string name="kernel_gpu_min_title">Минимальная частота GPU</string>
+    <string name="kernel_gpu_governor_title">Регулятор GPU</string>
+
+    <string name="kernel_zram_category_title">ZRAM</string>
+    <string name="kernel_zram_status_title">Статус</string>
+    <string name="kernel_zram_status_active">Активен · %1$s · %2$s</string>
+    <string name="kernel_zram_status_disabled">Отключён</string>
+    <string name="kernel_zram_status_applying">Применение…</string>
+    <string name="kernel_zram_status_failed">Не удалось применить: возможно, память слишком заполнена для освобождения swap. Сейчас: %1$s</string>
+    <string name="kernel_zram_size_title">Размер ZRAM</string>
+    <string name="kernel_zram_size_summary">%1$d%% от ОЗУ · %2$s</string>
+    <string name="kernel_zram_size_off">Выкл., сжатый swap отключён</string>
+    <string name="kernel_zram_algorithm_title">Алгоритм сжатия</string>
+    <string name="kernel_zram_apply">Применить изменения ZRAM</string>
+
+    <string name="kernel_general_category_title">Общие</string>
+    <string name="kernel_apply_on_boot_title">Применять при загрузке</string>
+    <string name="kernel_apply_on_boot_summary">Восстанавливать эти настройки при каждом запуске устройства</string>
+    <string name="kernel_reset_title">Сбросить по умолчанию</string>
+
+    <!-- Slider -->
+
+
+    <!-- eSIM Switcher -->
+    <string name="esim_category_title">SIM и eSIM</string>
+    <string name="esim_toggle_title">eSIM</string>
+    <string name="esim_toggle_summary">Использовать встроенную eSIM вместо физической SIM 2</string>
+    <string name="esim_toggle_summary_switching">Переключение слота SIM…</string>
+    <string name="esim_toggle_dialog_title">Включить eSIM?</string>
+    <string name="esim_toggle_dialog">Физическая SIM 2 будет отключена, пока активна eSIM. Всё равно включить eSIM?</string>
+    <string name="esim_toggle_dialog_cancel">Отмена</string>
+    <string name="esim_toggle_dialog_ok">Включить</string>
+    <string name="esim_reboot_dialog_title">Требуется перезагрузка</string>
+    <string name="esim_reboot_dialog">Перезагрузите устройство, чтобы завершить переключение между eSIM и физической SIM 2 и обновить список SIM-карт.</string>
+    <string name="esim_reboot_now">Перезагрузить сейчас</string>
+    <string name="esim_reboot_later">Позже</string>
+
+</resources>
