@@ -29,6 +29,9 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" />
+    <uses-permission android:name="android.permission.CHANGE_COMPONENT_ENABLED_STATE" />
+    <uses-permission android:name="android.permission.SECURE_ELEMENT_PRIVILEGED_OPERATION" />
+    <uses-permission android:name="android.permission.REBOOT" />
 
     <protected-broadcast android:name="org.lineageos.device.settings.UPDATE_SLIDER_SETTINGS" />
     <protected-broadcast android:name="org.lineageos.device.settings.UPDATE_SLIDER_POSITION" />
@@ -171,6 +174,21 @@
             <intent-filter>
                 <action android:name="android.service.quicksettings.action.QS_TILE" />
             </intent-filter>
+        </service>
+
+        <!-- LTPO Quick Settings Tile -->
+        <service
+            android:name="org.lineageos.device.settings.display.LtpoTile"
+            android:label="@string/ltpo_tile_label"
+            android:icon="@drawable/ic_speed"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.TOGGLEABLE_TILE"
+                android:value="true" />
         </service>
 
         <!-- Charging Speed QS Tile Service -->

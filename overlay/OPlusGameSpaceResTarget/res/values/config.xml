@@ -6,4 +6,8 @@
 <resources>
     <!-- Offer touch firmware game mode, sensitivity, smoothness and refresh rate lock. -->
     <bool name="config_supportOplusGameTuning">true</bool>
+
+    <!-- Synaptics S3910 (AA567, 360Hz max report rate) parses node 26 via kstrtoint(..., 16)
+         where any value > 0 enables game mode and firmware-default smooth/sensitive tuning. -->
+    <string name="config_oplusTouchGameModeValue" translatable="false">1</string>
 </resources>

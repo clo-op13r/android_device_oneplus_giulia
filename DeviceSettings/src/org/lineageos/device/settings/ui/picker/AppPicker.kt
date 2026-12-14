@@ -252,3 +252,47 @@ fun HbmWarningDialog(
         ),
     )
 }
+
+@Composable
+fun EsimWarningDialog(
+    onEnable: () -> Unit,
+    onCancel: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onCancel,
+        title = { Text(stringResource(R.string.esim_toggle_dialog_title)) },
+        text = { Text(stringResource(R.string.esim_toggle_dialog)) },
+        confirmButton = {
+            TextButton(onClick = onEnable) {
+                Text(stringResource(R.string.esim_toggle_dialog_ok))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onCancel) {
+                Text(stringResource(R.string.esim_toggle_dialog_cancel))
+            }
+        },
+    )
+}
+
+@Composable
+fun EsimRebootDialog(
+    onReboot: () -> Unit,
+    onLater: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onLater,
+        title = { Text(stringResource(R.string.esim_reboot_dialog_title)) },
+        text = { Text(stringResource(R.string.esim_reboot_dialog)) },
+        confirmButton = {
+            TextButton(onClick = onReboot) {
+                Text(stringResource(R.string.esim_reboot_now))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onLater) {
+                Text(stringResource(R.string.esim_reboot_later))
+            }
+        },
+    )
+}

@@ -188,19 +188,19 @@ public class Constants {
      *  (device_create "card%d-sde-crtc-%d"), unlike sm8550/sm8650's "sde-crtc-0". */
     public static final String NODE_MEASURED_FPS = "/sys/class/drm/card0-sde-crtc-0/measured_fps";
 
-    /** ADFR/LTPO min fps request: 0 = auto (panel self-refresh drops to the
-     *  timing's lowest table entry: 20Hz active floor, 1Hz idle), N = fixed
-     *  (kernel clamps into the current timing's table, so 120 pins the DDIC
-     *  at the mode rate). Applied by the kernel immediately and re-applied on
-     *  every panel enable/timing switch. Only HbmController writes it: 120
-     *  while HBM is on, 0 on release; LTPO is otherwise always on. */
+    /** ADFR/LTPO min fps request: 1 = dynamic LTPO (20Hz active floor, 1Hz idle
+     *  on AA577), 120 = fixed at the mode rate (note: 0 is clamped up to 120 by
+     *  oplus_adfr_min_fps_check). Re-applied by LtpoController after panel
+     *  enable, timing switch, or HBM release; HbmController holds 120 while
+     *  HBM is active. */
     public static final String NODE_ADFR_MIN_FPS = "/sys/kernel/oplus_display/min_fps";
 
-    /** LTPO (adaptive refresh) master switch: on = panel self-refresh floor is
-     *  dynamic (min_fps 0 -> kernel maps to 1: 20Hz active floor, 1Hz idle),
-     *  off = panel pinned to the mode rate (no idle drop). Only read by the
-     *  refreshrate package, which is no longer registered: LTPO stays on. */
+    /** LTPO (adaptive refresh) master switch: on = min_fps 1 (20Hz active
+     *  floor, 1Hz idle), off = min_fps 120 (fixed, no idle down-clock). */
     public static final String KEY_LTPO_ENABLED = "ltpo_enabled";
+
+    /** eSIM vs physical SIM 2 slot switch preference (persistent DE storage). */
+    public static final String KEY_ESIM_ENABLED = "esim_enabled";
 
     /** Broadcast sent whenever the LTPO master switch changes, so the QS tile
      *  (LtpoTile) and any other UI stays in sync. Package-scoped, same app. */
