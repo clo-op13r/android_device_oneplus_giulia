@@ -50,6 +50,9 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     DeviceSettings
 
+# Power
+$(call soong_config_set,qti_power,mode_ext,//$(LOCAL_PATH):libpower_ext_giulia)
+
 # Overlays
 DEVICE_PACKAGE_OVERLAYS += \
     $(LOCAL_PATH)/overlay-custom
