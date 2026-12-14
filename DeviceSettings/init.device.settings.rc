@@ -5,15 +5,13 @@ on boot
     # inert. The display nodes below already exist here.
     # Display
     chown system system /sys/kernel/oplus_display/pwm_onepulse
-    chmod 0666 /sys/kernel/oplus_display/pwm_onepulse
+    chmod 0664 /sys/kernel/oplus_display/pwm_onepulse
     chown system system /sys/kernel/oplus_display/hbm_max
     chmod 0664 /sys/kernel/oplus_display/hbm_max
     # AOD light mode (0 = 50 nits, 1 = 10 nits); odm init.oplus.display.rc
     # already opens this, repeated here so we do not depend on it
     chown system system /sys/kernel/oplus_display/aod_light_mode_set
-    chmod 0666 /sys/kernel/oplus_display/aod_light_mode_set
-    chown system system /sys/kernel/oplus_display/write_panel_reg
-    chmod 0666 /sys/kernel/oplus_display/write_panel_reg
+    chmod 0664 /sys/kernel/oplus_display/aod_light_mode_set
     # Panel test-TE counter (real DDIC refresh rate); armed on demand via
     # sys.sf.panel_te while SF RefreshRateOverlay or GameBar needs it
     chown system system /sys/kernel/oplus_display/test_te
