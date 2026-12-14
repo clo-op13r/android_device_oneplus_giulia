@@ -107,7 +107,7 @@ public class BypassChargingManager extends Service {
             boolean globalActive = state.globalStatus != Constants.BYPASS_OFF;
             boolean hasAppList = hasBypassAppsInPrefs();
 
-            if (! globalActive && !hasAppList) {
+            if (!controller.isPlugged() || (!globalActive && !hasAppList)) {
                 if (Constants.DEBUG) Log.i(TAG, "Nothing to monitor - stopping service");
                 unregisterBatteryReceiver();
                 stopAppMonitoring();

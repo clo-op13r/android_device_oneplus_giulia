@@ -184,6 +184,9 @@ public class DeviceSettingsService extends Service {
     }
 
     private void disableTestTe() {
+        if (!SystemProperties.getBoolean("sys.sf.panel_te", false)) {
+            return;
+        }
         try {
             if (FileUtils.isFileWritable(Constants.NODE_TEST_TE)) {
                 FileUtils.writeLine(Constants.NODE_TEST_TE, "0");

@@ -44,16 +44,16 @@ public final class FlashlightController extends SliderControllerBase {
     private String mCameraId;
     private boolean mTorchEnabled = false;
 
-    private PowerManager.WakeLock mWakeLock;
+    private final PowerManager.WakeLock mWakeLock;
 
     private final Handler mBlinkHandler = new Handler();
-    private final Runnable mBlinkRunnble = new Runnable() {
+    private final Runnable mBlinkRunnable = new Runnable() {
         @Override
         public void run() {
             if (setTorchMode(!mTorchEnabled)) {
                 mBlinkHandler.postDelayed(this, BLINK_INTERVAL);
             } else {
-                mWakeLock.release();
+                stopBlinking();
             }
         }
     };
@@ -71,26 +71,20 @@ public final class FlashlightController extends SliderControllerBase {
         boolean succeed;
         switch (action) {
             case FLASHLIGHT_OFF:
+                stopBlinking();
                 succeed = setTorchMode(false);
-                mBlinkHandler.removeCallbacksAndMessages(null);
-                if (mWakeLock.isHeld()) {
-                    mWakeLock.release();
-                }
                 return succeed ? Constants.MODE_FLASHLIGHT_OFF : 0;
             case FLASHLIGHT_ON:
+                stopBlinking();
                 mCameraId = getCameraId();
                 succeed = setTorchMode(true);
-                mBlinkHandler.removeCallbacksAndMessages(null);
-                if (mWakeLock.isHeld()) {
-                    mWakeLock.release();
-                }
                 return succeed ? Constants.MODE_FLASHLIGHT_ON : 0;
             case FLASHLIGHT_BLINK:
-                mBlinkHandler.removeCallbacksAndMessages(null);
+                stopBlinking();
                 mCameraId = getCameraId();
                 if (setTorchMode(true)) {
                     mWakeLock.acquire();
-                    mBlinkHandler.postDelayed(mBlinkRunnble, BLINK_INTERVAL);
+                    mBlinkHandler.postDelayed(mBlinkRunnable, BLINK_INTERVAL);
                     return Constants.MODE_FLASHLIGHT_BLINK;
                 } else {
                     return 0;
@@ -102,8 +96,12 @@ public final class FlashlightController extends SliderControllerBase {
 
     @Override
     public void reset() {
+        stopBlinking();
         setTorchMode(false);
-        mBlinkHandler.removeCallbacksAndMessages(null);
+    }
+
+    private void stopBlinking() {
+        mBlinkHandler.removeCallbacks(mBlinkRunnable);
         if (mWakeLock.isHeld()) {
             mWakeLock.release();
         }

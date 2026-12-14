@@ -17,12 +17,14 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
+import android.database.ContentObserver;
 import android.hardware.Sensor;
 import android.hardware.SensorEvent;
 import android.hardware.SensorEventListener;
 import android.hardware.SensorManager;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.PowerManager;
-import android.os.SystemClock;
 import android.os.UserHandle;
 import android.provider.Settings;
 import android.util.Log;
@@ -42,6 +44,7 @@ public class SunlightBoostController {
     /** Sustained-condition debounce so a camera flash or a shadow doesn't flap the panel */
     private static final long ENTER_DEBOUNCE_MS = 2000;
     private static final long EXIT_DEBOUNCE_MS = 5000;
+    private static final long WAKE_RELEASE_DELAY_MS = 250;
 
     private static final String KEY_AUTO_ENGAGED = "sunlight_boost_auto_engaged";
 
@@ -52,12 +55,30 @@ public class SunlightBoostController {
     private final SensorManager mSensorManager;
     private final Sensor mLightSensor;
     private final PowerManager mPowerManager;
+    private final Handler mHandler = new Handler(Looper.getMainLooper());
 
     private boolean mListening = false;
     private boolean mAutoEngaged = false;
-    private long mEnterSince = 0;
-    private long mExitSince = 0;
+    private boolean mReleaseOnWake;
     private boolean mReceiverRegistered = false;
+    private boolean mObserverRegistered = false;
+    private float mLastLux;
+
+    private final ContentObserver mBrightnessModeObserver = new ContentObserver(mHandler) {
+        @Override
+        public void onChange(boolean selfChange) {
+            updateState();
+        }
+    };
+
+    private final Runnable mEnterBoost = () -> tryEngage(mLastLux);
+    private final Runnable mExitBoost = () ->
+            disengage("lux " + mLastLux + " below exit threshold");
+    private final Runnable mWakeRelease = () -> {
+        if (mAutoEngaged && mReleaseOnWake) {
+            disengage("screen resumed");
+        }
+    };
 
     public static synchronized SunlightBoostController getInstance(Context context) {
         if (sInstance == null) {
@@ -90,14 +111,19 @@ public class SunlightBoostController {
         @Override
         public void onReceive(Context context, Intent intent) {
             if (Intent.ACTION_SCREEN_OFF.equals(intent.getAction())) {
+                mHandler.removeCallbacks(mWakeRelease);
                 // Try not to leave a latched boost behind; if the panel already
-                // refuses the release, disengage() keeps it for the screen-on path
+                // refuses the release, retry after the panel wakes.
                 if (mAutoEngaged) {
+                    mReleaseOnWake = true;
                     disengage("screen off");
                 }
                 stopListening();
             } else if (Intent.ACTION_SCREEN_ON.equals(intent.getAction())) {
                 updateState();
+                if (mReleaseOnWake) {
+                    mHandler.postDelayed(mWakeRelease, WAKE_RELEASE_DELAY_MS);
+                }
             }
         }
     };
@@ -110,6 +136,15 @@ public class SunlightBoostController {
             filter.addAction(Intent.ACTION_SCREEN_OFF);
             mContext.registerReceiver(mScreenReceiver, filter);
             mReceiverRegistered = true;
+        }
+
+        if (!mObserverRegistered) {
+            mContext.getContentResolver().registerContentObserver(
+                    Settings.System.getUriFor(Settings.System.SCREEN_BRIGHTNESS_MODE),
+                    false,
+                    mBrightnessModeObserver,
+                    UserHandle.USER_ALL);
+            mObserverRegistered = true;
         }
 
         // Reconcile a boost left latched by a crash or service restart: if the
@@ -137,7 +172,11 @@ public class SunlightBoostController {
         }
 
         boolean screenOn = mPowerManager == null || mPowerManager.isInteractive();
-        if (screenOn && FileUtils.isFileWritable(Constants.NODE_HBM)) {
+        boolean autoBrightness = isAutoBrightnessEnabled();
+        if (!autoBrightness && mAutoEngaged) {
+            disengage("auto brightness disabled");
+        }
+        if (screenOn && autoBrightness && FileUtils.isFileWritable(Constants.NODE_HBM)) {
             startListening();
         } else {
             stopListening();
@@ -150,57 +189,53 @@ public class SunlightBoostController {
         }
         // The ALS is already powered for auto-brightness; batching keeps this a
         // passenger on the existing sensor traffic
-        mSensorManager.registerListener(mLightListener, mLightSensor,
+        mListening = mSensorManager.registerListener(mLightListener, mLightSensor,
                 SensorManager.SENSOR_DELAY_NORMAL, 2_000_000 /* maxReportLatencyUs */);
-        mListening = true;
-        mEnterSince = 0;
-        mExitSince = 0;
         if (Constants.DEBUG) Log.i(TAG, "Light sensor listening");
     }
 
     private void stopListening() {
+        mHandler.removeCallbacks(mEnterBoost);
+        mHandler.removeCallbacks(mExitBoost);
         if (!mListening) {
             return;
         }
         mSensorManager.unregisterListener(mLightListener);
         mListening = false;
-        mEnterSince = 0;
-        mExitSince = 0;
         if (Constants.DEBUG) Log.i(TAG, "Light sensor stopped");
     }
 
     private void evaluate(float lux) {
-        final long now = SystemClock.elapsedRealtime();
+        if (!mListening) {
+            return;
+        }
+        mLastLux = lux;
 
         if (mAutoEngaged) {
             if (!isHbmNodeOn()) {
                 // The user turned HBM off underneath us (tile/settings): they win
                 mAutoEngaged = false;
+                mReleaseOnWake = false;
                 mPrefs.edit().putBoolean(KEY_AUTO_ENGAGED, false).apply();
-                mExitSince = 0;
+                mHandler.removeCallbacks(mExitBoost);
                 return;
             }
             if (lux <= EXIT_LUX) {
-                if (mExitSince == 0) {
-                    mExitSince = now;
-                } else if (now - mExitSince >= EXIT_DEBOUNCE_MS) {
-                    disengage("lux " + lux + " below exit threshold");
+                if (!mHandler.hasCallbacks(mExitBoost)) {
+                    mHandler.postDelayed(mExitBoost, EXIT_DEBOUNCE_MS);
                 }
             } else {
-                mExitSince = 0;
+                mHandler.removeCallbacks(mExitBoost);
             }
             return;
         }
 
         if (lux >= ENTER_LUX) {
-            if (mEnterSince == 0) {
-                mEnterSince = now;
-            } else if (now - mEnterSince >= ENTER_DEBOUNCE_MS) {
-                mEnterSince = 0;
-                tryEngage(lux);
+            if (!mHandler.hasCallbacks(mEnterBoost)) {
+                mHandler.postDelayed(mEnterBoost, ENTER_DEBOUNCE_MS);
             }
         } else {
-            mEnterSince = 0;
+            mHandler.removeCallbacks(mEnterBoost);
         }
     }
 
@@ -220,23 +255,23 @@ public class SunlightBoostController {
         // enableHbm() refuses while PWM one-pulse is active
         if (DisplayModeController.getInstance(mContext).enableHbm()) {
             mAutoEngaged = true;
-            mExitSince = 0;
             mPrefs.edit().putBoolean(KEY_AUTO_ENGAGED, true).apply();
             Log.i(TAG, "Sunlight boost engaged at " + lux + " lux");
         }
     }
 
     private void disengage(String reason) {
-        mExitSince = 0;
+        mHandler.removeCallbacks(mExitBoost);
         if (!DisplayModeController.getInstance(mContext).disableHbm()) {
             // The kernel rejects hbm_max writes unless the panel is fully on, and
             // ACTION_SCREEN_OFF arrives with it already off or dozing. Keep owning
-            // the boost so evaluate() retries the release once the panel is back
-            // on, instead of leaving HBM latched with nobody to undo it.
+            // the boost so the screen-on receiver can retry the release.
             Log.w(TAG, "Sunlight boost release failed (" + reason + "), keeping it engaged");
             return;
         }
         mAutoEngaged = false;
+        mReleaseOnWake = false;
+        mHandler.removeCallbacks(mWakeRelease);
         mPrefs.edit().putBoolean(KEY_AUTO_ENGAGED, false).apply();
         Log.i(TAG, "Sunlight boost disengaged: " + reason);
     }
