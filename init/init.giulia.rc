@@ -1,0 +1,24 @@
+#
+# Copyright (C) 2026 Paranoid Android
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+on property:vendor.post_boot.parsed=1
+    # Stock caps the prime cluster like the others. WALT lifts the cap
+    # under sustained load or a full throttle boost.
+    write /proc/sys/walt/sched_fmax_cap "1804800 2707200 2707200 3187200"
+
+    # Give the foreground more CPU time than background work when busy.
+    write /dev/cpuctl/top-app/cpu.shares 5120
+    write /dev/cpuctl/foreground/cpu.shares 4096
+
+    # Keep background work on efficient cores and low OPPs.
+    write /dev/cpuctl/background/cpu.uclamp.max 20
+    write /dev/cpuctl/system-background/cpu.uclamp.max 35
+    write /dev/cpuctl/dex2oat/cpu.uclamp.max 30
+
+    # Keep compaction away from mlocked pages. PinnerService locks the
+    # framework, SystemUI and launcher code in memory; migrating those
+    # pages makes their next access fault in the middle of a frame.
+    write /proc/sys/vm/compact_unevictable_allowed 0

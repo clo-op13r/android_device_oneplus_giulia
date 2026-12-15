@@ -17,3 +17,10 @@ install_symlink {
     installed_location: "firmware/wlan/qca_cld/kiwi_v2/WCNSS_qcom_cfg.ini",
     symlink_target: "/odm/vendor/etc/wifi/WCNSS_qcom_cfg.ini",
 }
+
+prebuilt_etc {
+    name: "giulia_no_flipendo",
+    src: "configs/no_flipendo.conf",
+    system_ext_specific: true,
+    overrides: ["Flipendo"],
+}
