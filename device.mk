@@ -67,9 +67,11 @@ PRODUCT_PACKAGES += \
     OPlusGameSpaceResTarget \
     OPlusNetworkStackResTarget \
     OPlusSettingsProviderResTarget \
+    OPlusSettingsProviderResTargetCN \
     OPlusSettingsResTarget \
     OPlusSystemUIResTarget \
-    OPlusWifiResTarget
+    OPlusWifiResTarget \
+    OPlusWifiResTargetCN
 
 # Regional properties
 REGIONAL_PROP_FILES := $(wildcard $(LOCAL_PATH)/properties/*/*.prop)
