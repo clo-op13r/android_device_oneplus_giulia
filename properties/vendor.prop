@@ -1,7 +1,6 @@
 # Graphics
 ro.surface_flinger.set_display_power_timer_ms=1000
-ro.surface_flinger.set_idle_timer_ms=1000
-ro.surface_flinger.set_touch_timer_ms=200
+ro.surface_flinger.set_idle_timer_ms=450
 ro.surface_flinger.panel_refresh_rate_node=/sys/kernel/oplus_display/test_te
 # AA577 presents on the DPU VSync clock while ADFR handles panel self-refresh.
 vendor.display.enable_arr_vrr=1
