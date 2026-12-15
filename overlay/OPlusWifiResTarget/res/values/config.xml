@@ -6,4 +6,10 @@
 <resources>
     <!-- Do not translate. Default access point SSID used for tethering -->
     <string name="wifi_tether_configure_ssid_default" translatable="false">OnePlus 13R</string>
+
+    <!-- Enable suspend DTIM multiplier scaling to reduce beacon wakeups -->
+    <bool name="config_wifiDtimMultiplierConfigEnabled">true</bool>
+    <integer name="config_wifiDtimMultiplierIpv4Only">9</integer>
+    <integer name="config_wifiDtimMultiplierIpv6Only">4</integer>
+    <integer name="config_wifiDtimMultiplierIpv6Ipv4">4</integer>
 </resources>

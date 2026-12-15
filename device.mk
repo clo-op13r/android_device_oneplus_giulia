@@ -65,6 +65,7 @@ PRODUCT_PACKAGES += \
     OPlusFrameworksResTarget \
     OPlusFrameworksResTargetCN \
     OPlusGameSpaceResTarget \
+    OPlusNetworkStackResTarget \
     OPlusSettingsProviderResTarget \
     OPlusSettingsResTarget \
     OPlusSystemUIResTarget \

@@ -423,4 +423,21 @@
         A 115,115 0 0,1 115,0
         Z
     </string>
+
+    <!-- Automatically demote background battery drainers to the restricted standby bucket -->
+    <bool name="config_bg_current_drain_monitor_enabled">true</bool>
+    <bool name="config_bg_current_drain_event_duration_based_threshold_enabled">true</bool>
+    <array name="config_bg_current_drain_threshold_to_restricted_bucket">
+        <item>1.5</item>
+        <item>3.0</item>
+    </array>
+    <array name="config_bg_current_drain_threshold_to_bg_restricted">
+        <item>3.0</item>
+        <item>6.0</item>
+    </array>
+
+    <!-- Enter light Doze faster and trim post-push temporary allowlist windows -->
+    <integer name="device_idle_light_after_inactive_to_ms">60000</integer>
+    <integer name="device_idle_max_temp_app_allowlist_duration_ms">60000</integer>
+    <integer name="device_idle_notification_allowlist_duration_ms">10000</integer>
 </resources>
