@@ -14,7 +14,7 @@ PRODUCT_PACKAGES += \
 
 # Alert slider
 PRODUCT_PACKAGES += \
-    KeyHandler \
+    init.overlayfs.rc \
     tri-state-key-calibrate
 
 # Screen-off touch gestures
@@ -43,14 +43,16 @@ PRODUCT_PACKAGES += \
     hwservicemanager
 
 # Init
-PRODUCT_PACKAGES +=     init.haptics.rc
-
-# OnePlus Settings
-PRODUCT_PACKAGES += \n    OnePlusSettings
+PRODUCT_PACKAGES += \
+    init.giulia.rc \
+    init.haptics.rc
 
 # OnePlus Settings
 PRODUCT_PACKAGES += \
     DeviceSettings
+
+# Power
+$(call soong_config_set,qti_power,mode_ext,//$(LOCAL_PATH):libpower_ext_giulia)
 
 # Overlays
 DEVICE_PACKAGE_OVERLAYS += \
@@ -60,8 +62,6 @@ PRODUCT_PACKAGES += \
     FrameworksResEuicc_EU \
     FrameworksResEuicc_NA \
     FrameworksResEuicc_ROW \
-    KeyHandlerResTarget \
-    OnePlusSettingsResTarget \
     OPlusFrameworksResTarget \
     OPlusFrameworksResTargetCN \
     OPlusGameSpaceResTarget \
