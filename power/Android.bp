@@ -1,0 +1,26 @@
+//
+// SPDX-FileCopyrightText: 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+rust_defaults {
+    name: "libpower_ext_giulia-defaults",
+    crate_name: "power_ext",
+    vendor: true,
+    srcs: ["power_mode.rs"],
+    rustlibs: [
+        "android.hardware.power-V6-rust",
+        "liblog_rust",
+    ],
+}
+
+rust_library {
+    name: "libpower_ext_giulia",
+    defaults: ["libpower_ext_giulia-defaults"],
+}
+
+rust_test {
+    name: "libpower_ext_giulia-test",
+    defaults: ["libpower_ext_giulia-defaults"],
+    test_suites: ["general-tests"],
+}
