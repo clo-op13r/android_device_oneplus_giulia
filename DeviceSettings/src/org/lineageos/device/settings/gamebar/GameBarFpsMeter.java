@@ -49,12 +49,21 @@ public class GameBarFpsMeter {
     private final Context mContext;
     private final WindowManager mWindowManager;
     private final SharedPreferences mPrefs;
-    private float mCurrentFps = 0f;
+    private volatile float mCurrentFps = 0f;
     private TaskFpsCallback mTaskFpsCallback;
     private boolean mCallbackRegistered = false;
+    private boolean mRunning = false;
     private int mCurrentTaskId = -1;
-    private long mLastFpsUpdateTime = System.currentTimeMillis();
-    private final android.os.Handler mHandler = new android.os.Handler();
+    private volatile long mLastFpsUpdateTime = System.currentTimeMillis();
+    private final android.os.Handler mHandler = new android.os.Handler(android.os.Looper.getMainLooper());
+    private final Runnable mReinitRunnable = new Runnable() {
+        @Override
+        public void run() {
+            if (mRunning) {
+                start();
+            }
+        }
+    };
 
     public static synchronized GameBarFpsMeter getInstance(Context context) {
         if (sInstance == null) {
@@ -88,10 +97,12 @@ public class GameBarFpsMeter {
         }
 
         stop();
+        mRunning = true;
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             int taskId = getFocusedTaskId();
             if (taskId <= 0) {
+                mHandler.postDelayed(mTaskCheckRunnable, TASK_CHECK_INTERVAL_MS);
                 return;
             }
             mCurrentTaskId = taskId;
@@ -106,16 +117,14 @@ public class GameBarFpsMeter {
     }
 
     public void stop() {
-        String method = mPrefs.getString("game_bar_fps_method", FPS_METHOD_DEFAULT);
-        if ("new".equals(method) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            if (mCallbackRegistered) {
-                try {
-                    mWindowManager.unregisterTaskFpsCallback(mTaskFpsCallback);
-                } catch (Exception e) {
-                }
-                mCallbackRegistered = false;
+        mRunning = false;
+        mHandler.removeCallbacksAndMessages(null);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && mCallbackRegistered) {
+            try {
+                mWindowManager.unregisterTaskFpsCallback(mTaskFpsCallback);
+            } catch (Exception e) {
             }
-            mHandler.removeCallbacks(mTaskCheckRunnable);
+            mCallbackRegistered = false;
         }
     }
 
@@ -158,15 +167,19 @@ public class GameBarFpsMeter {
     private final Runnable mTaskCheckRunnable = new Runnable() {
         @Override
         public void run() {
+            if (!mRunning) {
+                return;
+            }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 int newTaskId = getFocusedTaskId();
                 if (newTaskId > 0 && newTaskId != mCurrentTaskId) {
                     reinitCallback();
-                } else {
-                    long now = System.currentTimeMillis();
-                    if (now - mLastFpsUpdateTime > STALENESS_THRESHOLD_MS) {
-                        reinitCallback();
-                    }
+                    return;
+                }
+                long now = System.currentTimeMillis();
+                if (now - mLastFpsUpdateTime > STALENESS_THRESHOLD_MS) {
+                    reinitCallback();
+                    return;
                 }
                 mHandler.postDelayed(this, TASK_CHECK_INTERVAL_MS);
             }
@@ -202,11 +215,7 @@ public class GameBarFpsMeter {
 
     private void reinitCallback() {
         stop();
-        mHandler.postDelayed(new Runnable() {
-            @Override
-            public void run() {
-                start();
-            }
-        }, 500);
+        mRunning = true;
+        mHandler.postDelayed(mReinitRunnable, 500);
     }
 }

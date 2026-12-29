@@ -42,12 +42,14 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.concurrent.atomic.AtomicInteger;
 
 public class PackageListAdapter extends BaseAdapter implements Runnable {
     private final PackageManager mPm;
     private final LayoutInflater mInflater;
     private final List<PackageItem> mInstalledPackages = new LinkedList<>();
-    private Set<String> mExcludedPackages = new HashSet<>();
+    private volatile Set<String> mExcludedPackages = new HashSet<>();
+    private final AtomicInteger mLoadGeneration = new AtomicInteger(0);
 
     // Packages which don't have launcher icons, but which we want to show nevertheless
     private static final String[] PACKAGE_WHITELIST = new String[] {
@@ -59,6 +61,9 @@ public class PackageListAdapter extends BaseAdapter implements Runnable {
     private final Handler mHandler = new Handler(Looper.getMainLooper()) {
         @Override
         public void handleMessage(Message msg) {
+            if (msg.arg1 != mLoadGeneration.get()) {
+                return;
+            }
             PackageItem item = (PackageItem) msg.obj;
             int index = Collections.binarySearch(mInstalledPackages, item);
             if (index < 0) {
@@ -153,37 +158,53 @@ public class PackageListAdapter extends BaseAdapter implements Runnable {
     }
 
     private void reloadList() {
-        mInstalledPackages.clear();
-        new Thread(this).start();
+        final int gen = mLoadGeneration.incrementAndGet();
+        final Set<String> excluded = new HashSet<>(mExcludedPackages);
+        mHandler.removeCallbacksAndMessages(null);
+        synchronized (mInstalledPackages) {
+            mInstalledPackages.clear();
+        }
+        notifyDataSetChanged();
+        new Thread(() -> loadPackages(gen, excluded)).start();
     }
 
     @Override
     public void run() {
+        loadPackages(mLoadGeneration.get(), new HashSet<>(mExcludedPackages));
+    }
+
+    private void loadPackages(int gen, Set<String> excluded) {
         final Intent mainIntent = new Intent(Intent.ACTION_MAIN, null);
         mainIntent.addCategory(Intent.CATEGORY_LAUNCHER);
         List<ResolveInfo> installedAppsInfo = mPm.queryIntentActivities(mainIntent, 0);
 
         for (ResolveInfo info : installedAppsInfo) {
+            if (gen != mLoadGeneration.get()) {
+                return;
+            }
             ApplicationInfo appInfo = info.activityInfo.applicationInfo;
-            if (mExcludedPackages.contains(appInfo.packageName)) {
+            if (excluded.contains(appInfo.packageName)) {
                 continue;
             }
 
             final PackageItem item = new PackageItem(appInfo.packageName,
                     appInfo.loadLabel(mPm), appInfo.loadIcon(mPm));
             item.activityTitles.add(info.loadLabel(mPm));
-            mHandler.obtainMessage(0, item).sendToTarget();
+            mHandler.obtainMessage(0, gen, 0, item).sendToTarget();
         }
 
         for (String packageName : PACKAGE_WHITELIST) {
-            if (mExcludedPackages.contains(packageName)) {
+            if (gen != mLoadGeneration.get()) {
+                return;
+            }
+            if (excluded.contains(packageName)) {
                 continue;
             }
             try {
                 ApplicationInfo appInfo = mPm.getApplicationInfo(packageName, 0);
                 final PackageItem item = new PackageItem(appInfo.packageName,
                         appInfo.loadLabel(mPm), appInfo.loadIcon(mPm));
-                mHandler.obtainMessage(0, item).sendToTarget();
+                mHandler.obtainMessage(0, gen, 0, item).sendToTarget();
             } catch (PackageManager.NameNotFoundException ignored) {
                 // package not present, so nothing to add -> ignore it
             }
@@ -191,7 +212,7 @@ public class PackageListAdapter extends BaseAdapter implements Runnable {
     }
 
     public void setExcludedPackages(HashSet<String> packages) {
-        mExcludedPackages = packages;
+        mExcludedPackages = packages != null ? new HashSet<>(packages) : new HashSet<>();
         reloadList();
     }
 

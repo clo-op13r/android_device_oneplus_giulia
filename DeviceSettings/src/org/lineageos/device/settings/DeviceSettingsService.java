@@ -66,6 +66,7 @@ public class DeviceSettingsService extends Service {
     public void onDestroy() {
         if (Constants.DEBUG) Log.i(TAG, "Service destroyed");
         LtpoController.getInstance(this).onScreenOff();
+        SunlightBoostController.getInstance(this).destroy();
         unregisterReceivers();
         super.onDestroy();
     }

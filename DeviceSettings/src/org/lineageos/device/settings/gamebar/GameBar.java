@@ -27,6 +27,7 @@ import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Handler;
 import android.os.Looper;
+import android.provider.Settings;
 import android.text.TextPaint;
 import android.text.TextUtils;
 import android.text.SpannableStringBuilder;
@@ -58,6 +59,7 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Arrays;
 import java.util.Locale;
 
 /**
@@ -371,7 +373,17 @@ public class GameBar {
         // Setup touch handling
         setupTouchListener();
 
-        mWindowManager.addView(mOverlayView, mLayoutParams);
+        if (!Settings.canDrawOverlays(mContext)) {
+            clearViewReferences();
+            return;
+        }
+        try {
+            mWindowManager.addView(mOverlayView, mLayoutParams);
+        } catch (Exception e) {
+            Log.e("GameBar", "Failed to add GameBar overlay", e);
+            clearViewReferences();
+            return;
+        }
         mIsShowing = true;
         updateStats();
         startUpdates();
@@ -395,18 +407,44 @@ public class GameBar {
                 // View was already removed - safe to ignore
                 android.util.Log.w("GameBar", "View already removed from window", e);
             }
-            mOverlayView = null;
-            mRootLayout = null;
-            mStackedLayout = null;
-            mSbsLayout = null;
-            mSbsTextView = null;
         }
+        clearViewReferences();
 
         mIsShowing = false;
 
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
             GameBarFpsMeter.getInstance(mContext).stop();
         }
+    }
+
+    private void clearViewReferences() {
+        mOverlayView = null;
+        mRootLayout = null;
+        mStackedLayout = null;
+        mSbsLayout = null;
+        mSbsTextView = null;
+        mFpsRow = null;
+        mFpsValue = null;
+        mCpuSectionHeader = null;
+        mGpuSectionHeader = null;
+        mCpuUsageRow = null;
+        mCpuUsageValue = null;
+        mCpuFreqContainer = null;
+        Arrays.fill(mCpuFreqValues, null);
+        mCpuTempRow = null;
+        mCpuTempValue = null;
+        mGpuUsageRow = null;
+        mGpuUsageValue = null;
+        mGpuClockRow = null;
+        mGpuClockValue = null;
+        mGpuTempRow = null;
+        mGpuTempValue = null;
+        mRamRow = null;
+        mRamValue = null;
+        mBatteryTempRow = null;
+        mBatteryTempValue = null;
+        mSeparatorRamCpu = null;
+        mSeparatorCpuGpu = null;
     }
 
     private void cacheStackedViewReferences() {

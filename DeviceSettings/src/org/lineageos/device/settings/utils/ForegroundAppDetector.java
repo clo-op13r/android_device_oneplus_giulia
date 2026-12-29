@@ -89,6 +89,7 @@ public class ForegroundAppDetector {
      * @param listener Callback to invoke on app changes
      */
     public void startMonitoring(String listenerId, ForegroundAppListener listener) {
+        boolean firstListener;
         synchronized (mListenerLock) {
             // Check if this listener is already registered
             for (ListenerWrapper w : mListeners) {
@@ -98,13 +99,16 @@ public class ForegroundAppDetector {
                 }
             }
             mListeners.add(new ListenerWrapper(listenerId, listener));
+            firstListener = mListeners.size() == 1;
             if (Constants.DEBUG) Log.i(TAG, "Listener registered: " + listenerId + " (total: " + mListeners.size() + ")");
+
+            if (firstListener) {
+                registerTaskStackListenerIfNeeded();
+                registerScreenReceiverIfNeeded();
+            }
         }
 
-        // Start system monitoring on first listener
-        if (mListeners.size() == 1) {
-            registerTaskStackListenerIfNeeded();
-            registerScreenReceiverIfNeeded();
+        if (firstListener) {
             mHandler.post(this::handlePossibleTopAppChange);
         } else {
             // Monitoring already active: the shared dedup (mLastReportedApp) would
@@ -112,6 +116,16 @@ public class ForegroundAppDetector {
             // late listener directly - e.g. bypass monitoring may start while the
             // user is already inside a listed app
             mHandler.post(() -> {
+                synchronized (mListenerLock) {
+                    boolean stillRegistered = false;
+                    for (ListenerWrapper w : mListeners) {
+                        if (w.id.equals(listenerId)) {
+                            stillRegistered = true;
+                            break;
+                        }
+                    }
+                    if (!stillRegistered) return;
+                }
                 String topApp = getTopPackageName();
                 if (!TextUtils.isEmpty(topApp)) {
                     try {
@@ -138,6 +152,7 @@ public class ForegroundAppDetector {
                 unregisterTaskStackListener();
                 unregisterScreenReceiver();
                 cancelPendingCallback();
+                mLastReportedApp = null;
             }
         }
     }

@@ -21,6 +21,7 @@ import android.hardware.camera2.CameraAccessException;
 import android.hardware.camera2.CameraCharacteristics;
 import android.hardware.camera2.CameraManager;
 import android.os.Handler;
+import android.os.Looper;
 import android.os.PowerManager;
 import android.util.Log;
 
@@ -44,16 +45,16 @@ public final class FlashlightController extends SliderControllerBase {
     private String mCameraId;
     private boolean mTorchEnabled = false;
 
-    private PowerManager.WakeLock mWakeLock;
+    private final PowerManager.WakeLock mWakeLock;
 
-    private final Handler mBlinkHandler = new Handler();
-    private final Runnable mBlinkRunnble = new Runnable() {
+    private final Handler mBlinkHandler = new Handler(Looper.getMainLooper());
+    private final Runnable mBlinkRunnable = new Runnable() {
         @Override
         public void run() {
             if (setTorchMode(!mTorchEnabled)) {
                 mBlinkHandler.postDelayed(this, BLINK_INTERVAL);
             } else {
-                mWakeLock.release();
+                stopBlinking();
             }
         }
     };
@@ -63,34 +64,29 @@ public final class FlashlightController extends SliderControllerBase {
         mCameraManager = context.getSystemService(CameraManager.class);
         PowerManager pm = context.getSystemService(PowerManager.class);
         mWakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, TAG);
+        mWakeLock.setReferenceCounted(false);
     }
 
     @Override
-    protected int processAction(int action) {
+    protected synchronized int processAction(int action) {
         Log.i(TAG, "slider action: " + action);
         boolean succeed;
         switch (action) {
             case FLASHLIGHT_OFF:
+                stopBlinking();
                 succeed = setTorchMode(false);
-                mBlinkHandler.removeCallbacksAndMessages(null);
-                if (mWakeLock.isHeld()) {
-                    mWakeLock.release();
-                }
                 return succeed ? Constants.MODE_FLASHLIGHT_OFF : 0;
             case FLASHLIGHT_ON:
+                stopBlinking();
                 mCameraId = getCameraId();
                 succeed = setTorchMode(true);
-                mBlinkHandler.removeCallbacksAndMessages(null);
-                if (mWakeLock.isHeld()) {
-                    mWakeLock.release();
-                }
                 return succeed ? Constants.MODE_FLASHLIGHT_ON : 0;
             case FLASHLIGHT_BLINK:
-                mBlinkHandler.removeCallbacksAndMessages(null);
+                stopBlinking();
                 mCameraId = getCameraId();
                 if (setTorchMode(true)) {
                     mWakeLock.acquire();
-                    mBlinkHandler.postDelayed(mBlinkRunnble, BLINK_INTERVAL);
+                    mBlinkHandler.postDelayed(mBlinkRunnable, BLINK_INTERVAL);
                     return Constants.MODE_FLASHLIGHT_BLINK;
                 } else {
                     return 0;
@@ -101,9 +97,13 @@ public final class FlashlightController extends SliderControllerBase {
     }
 
     @Override
-    public void reset() {
+    public synchronized void reset() {
+        stopBlinking();
         setTorchMode(false);
-        mBlinkHandler.removeCallbacksAndMessages(null);
+    }
+
+    private synchronized void stopBlinking() {
+        mBlinkHandler.removeCallbacks(mBlinkRunnable);
         if (mWakeLock.isHeld()) {
             mWakeLock.release();
         }
@@ -119,7 +119,7 @@ public final class FlashlightController extends SliderControllerBase {
             mCameraManager.setTorchMode(mCameraId, enabled);
             mTorchEnabled = enabled;
             return true;
-        } catch (CameraAccessException e) {
+        } catch (CameraAccessException | RuntimeException e) {
             Log.e(TAG, "Failed to turn flashlight " + (enabled ? "on" : "off"), e);
             return false;
         }

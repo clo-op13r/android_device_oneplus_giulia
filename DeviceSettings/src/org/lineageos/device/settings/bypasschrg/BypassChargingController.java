@@ -97,7 +97,7 @@ public class BypassChargingController {
         return intent.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0);
     }
 
-    private boolean isPlugged() {
+    public boolean isPlugged() {
         return getPlugTypeFromIntent() != 0;
     }
 
@@ -291,12 +291,10 @@ public class BypassChargingController {
 
     public void onBatteryLevelChanged(int level) {
         synchronized (mLock) {
-            if (!isValidLevel(level)) return;
+            if (!isPlugged() || !isValidLevel(level) || mBatteryLevel == level) return;
 
-            if (mBatteryLevel != level) {
-                mBatteryLevel = level;
-                saveCurrentBatteryLevel(level);
-            }
+            mBatteryLevel = level;
+            saveCurrentBatteryLevel(level);
 
             int status = getBypassChargingStatus();
             int target = getBypassChargingTarget();
@@ -337,8 +335,6 @@ public class BypassChargingController {
                 notifyStateChanged();
                 return;
             }
-
-            notifyStateChanged();
         }
     }
 

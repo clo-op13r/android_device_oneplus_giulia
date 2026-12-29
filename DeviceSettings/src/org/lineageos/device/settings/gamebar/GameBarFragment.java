@@ -456,7 +456,11 @@ public class GameBarFragment extends SettingsBasePreferenceFragment {
             mPrefListener = null;
         }
 
-        // Clear references to prevent memory leaks
+    }
+
+    @Override
+    public void onDestroy() {
+        super.onDestroy();
         mGameBar = null;
         mAppListManager = null;
     }

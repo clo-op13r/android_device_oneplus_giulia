@@ -41,6 +41,7 @@ public class GameBarMonitorService extends Service {
     private Handler mHandler;
     private ForegroundAppDetector mForegroundDetector;
     private boolean mAppMonitoringActive = false;
+    private volatile boolean mDestroyed = false;
     private SharedPreferences.OnSharedPreferenceChangeListener mPrefListener;
 
     @Override
@@ -65,6 +66,10 @@ public class GameBarMonitorService extends Service {
 
     @Override
     public void onDestroy() {
+        mDestroyed = true;
+        if (mHandler != null) {
+            mHandler.removeCallbacksAndMessages(null);
+        }
         super.onDestroy();
         unregisterPrefListener();
         stopAppMonitoring();
@@ -96,6 +101,7 @@ public class GameBarMonitorService extends Service {
     // ===== State handling =====
 
     private void handleStateChanged() {
+        if (mDestroyed) return;
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
         boolean masterEnabled = prefs.getBoolean("game_bar_enable", false);
         boolean hasAutoEnableApps = hasAutoEnableApps();

@@ -40,6 +40,7 @@ public class BypassChargingManager extends Service {
     private Handler mHandler;
     private ForegroundAppDetector mForegroundDetector;
     private boolean mAppMonitoringActive = false;
+    private volatile boolean mDestroyed = false;
 
     private BroadcastReceiver mBatteryReceiver;
 
@@ -56,6 +57,10 @@ public class BypassChargingManager extends Service {
 
     @Override
     public void onDestroy() {
+        mDestroyed = true;
+        if (mHandler != null) {
+            mHandler.removeCallbacksAndMessages(null);
+        }
         super.onDestroy();
         unregisterBatteryReceiver();
         stopAppMonitoring();
@@ -98,6 +103,7 @@ public class BypassChargingManager extends Service {
     // ===== State handling =====
 
     private void handleStateChanged() {
+        if (mDestroyed) return;
         BypassChargingController controller = BypassChargingController.getInstance(this);
         BypassChargingController.BypassState state = controller.getState();
 
@@ -107,7 +113,7 @@ public class BypassChargingManager extends Service {
             boolean globalActive = state.globalStatus != Constants.BYPASS_OFF;
             boolean hasAppList = hasBypassAppsInPrefs();
 
-            if (! globalActive && !hasAppList) {
+            if (!controller.isPlugged() || (!globalActive && !hasAppList)) {
                 if (Constants.DEBUG) Log.i(TAG, "Nothing to monitor - stopping service");
                 unregisterBatteryReceiver();
                 stopAppMonitoring();

@@ -30,6 +30,7 @@ import android.os.Vibrator;
 import android.provider.Settings;
 import android.util.Log;
 import android.util.SparseIntArray;
+import android.view.InputDevice;
 import android.view.KeyEvent;
 
 import androidx.annotation.Keep;
@@ -114,7 +115,7 @@ public class KeyHandler implements DeviceKeyHandler {
             // Don't "restore" the app-launch usage: that would open an app
             // on every settings change and on boot instead of only on a
             // real slider move.
-            if (!(mSliderController instanceof AppLaunchController)) {
+            if (mSliderController != null && !(mSliderController instanceof AppLaunchController)) {
                 mSliderController.restoreState(context, false);
             }
         }
@@ -143,7 +144,8 @@ public class KeyHandler implements DeviceKeyHandler {
             return event;
         }
 
-        if (!mInputManager.getInputDevice(event.getDeviceId()).getName().equals("oplus,hall_tri_state_key")) {
+        InputDevice device = mInputManager != null ? mInputManager.getInputDevice(event.getDeviceId()) : null;
+        if (device == null || !"oplus,hall_tri_state_key".equals(device.getName())) {
             return event;
         }
 
