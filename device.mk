@@ -63,11 +63,14 @@ PRODUCT_PACKAGES += \
     KeyHandlerResTarget \
     OnePlusSettingsResTarget \
     OPlusFrameworksResTarget \
+    OPlusFrameworksResTargetCN \
     OPlusGameSpaceResTarget \
     OPlusSettingsProviderResTarget \
+    OPlusSettingsProviderResTargetCN \
     OPlusSettingsResTarget \
     OPlusSystemUIResTarget \
-    OPlusWifiResTarget
+    OPlusWifiResTarget \
+    OPlusWifiResTargetCN
 
 # Regional properties
 REGIONAL_PROP_FILES := $(wildcard $(LOCAL_PATH)/properties/*/*.prop)

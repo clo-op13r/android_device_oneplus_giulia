@@ -54,7 +54,8 @@ object BannerFacts {
         return sku.uppercase(Locale.US)
     }
 
-    fun modelName(sku: String): String = "13R"
+    fun modelName(sku: String): String =
+        if (SystemProperties.get("ro.boot.prjname", "") == "23851") "Ace 5" else "13R"
 
     fun readVolatile(context: Context): BannerSnapshot {
         val mem = memory()
