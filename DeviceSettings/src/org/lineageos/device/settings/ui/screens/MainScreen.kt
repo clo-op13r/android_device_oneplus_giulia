@@ -17,11 +17,13 @@
 package org.lineageos.device.settings.ui.screens
 
 import android.content.Intent
+import android.content.SharedPreferences
 import android.os.PowerManager
 import android.os.SystemProperties
 import android.util.Log
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -41,6 +43,7 @@ import org.lineageos.device.settings.bypasschrg.BypassChargingController
 import org.lineageos.device.settings.display.AodBrightnessController
 import org.lineageos.device.settings.display.DisplayModeController
 import org.lineageos.device.settings.display.HbmController
+import org.lineageos.device.settings.display.LtpoController
 import org.lineageos.device.settings.display.PwmController
 import org.lineageos.device.settings.display.SunlightBoostController
 import org.lineageos.device.settings.esim.EsimController
@@ -74,6 +77,7 @@ fun MainScreen(
     val prefs = remember { defaultPrefs(context) }
     val display = remember { DisplayModeController.getInstance(context) }
     val hbmController = remember { HbmController.getInstance(context) }
+    val ltpoController = remember { LtpoController.getInstance(context) }
     val pwmController = remember { PwmController.getInstance(context) }
     val esimController = remember { EsimController.getInstance(context) }
     val scope = rememberCoroutineScope()
@@ -120,6 +124,7 @@ fun MainScreen(
 
     val pwmWritable = FileUtils.isFileWritable(Constants.NODE_ONEPULSE_PWM)
     val hbmWritable = FileUtils.isFileWritable(Constants.NODE_HBM)
+    val ltpoWritable = ltpoController.isSupported
     val aodPresent = FileUtils.isFileWritable(Constants.NODE_AOD_LIGHT_MODE)
     val esimSupported = remember { esimController.isSupported() }
     val bypassSupported = bypassCharging.isBypassChargingSupported
@@ -127,6 +132,7 @@ fun MainScreen(
 
     var pwm by remember { mutableStateOf(pwmController.isPwmEnabled) }
     var hbm by remember { mutableStateOf(hbmController.isHbmEnabled) }
+    var ltpo by remember { mutableStateOf(ltpoController.isLtpoEnabled) }
     var esimEnabled by remember { mutableStateOf(esimController.isEsimEnabled()) }
     var esimSwitching by remember { mutableStateOf(false) }
     var showEsimWarning by remember { mutableStateOf(false) }
@@ -241,6 +247,16 @@ fun MainScreen(
         }
         aodMode = aodController.mode
         syncEsimState()
+    }
+
+    DisposableEffect(prefs, ltpoController) {
+        val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+            if (key == Constants.KEY_LTPO_ENABLED) {
+                ltpo = ltpoController.isLtpoEnabled
+            }
+        }
+        prefs.registerOnSharedPreferenceChangeListener(listener)
+        onDispose { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
     }
 
     val appMode = usage == Constants.NOTIF_SLIDER_FOR_APPLAUNCH
@@ -386,6 +402,18 @@ fun MainScreen(
                         sunlight = enable
                     },
                 )
+            }
+            if (ltpoWritable) {
+                item {
+                    SwitchPreference(
+                        title = stringResource(R.string.ltpo_title),
+                        summary = stringResource(R.string.ltpo_summary),
+                        checked = ltpo,
+                        enabled = !hbm,
+                        customIcon = { PrefIcon(R.drawable.ic_speed) },
+                        onCheckedChange = { enable -> ltpoController.setLtpoEnabled(enable) },
+                    )
+                }
             }
             if (aodPresent) {
                 item {

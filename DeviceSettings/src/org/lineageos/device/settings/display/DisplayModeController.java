@@ -84,19 +84,28 @@ public class DisplayModeController {
             return false;
         }
 
-        return mHbmController.enableHbm();
+        boolean success = mHbmController.enableHbm();
+        if (success) {
+            requestTileListening(LtpoTile.class);
+        }
+        return success;
     }
 
     public synchronized boolean disableHbm() {
-        return mHbmController.disableHbm();
+        boolean success = mHbmController.disableHbm();
+        if (success) {
+            requestTileListening(LtpoTile.class);
+        }
+        return success;
     }
 
     public synchronized boolean enablePwm() {
         // PwmController tears HBM down + settles, then enables PWM
         boolean success = mPwmController.enablePwm();
         if (success) {
-            // HBM becomes unavailable (PWM has priority)
+            // HBM becomes unavailable (PWM has priority); LTPO unlocks if HBM was active
             requestTileListening(HbmTile.class);
+            requestTileListening(LtpoTile.class);
         }
         return success;
     }
@@ -133,5 +142,6 @@ public class DisplayModeController {
     public void broadcastStateChange() {
         requestTileListening(HbmTile.class);
         requestTileListening(PwmTile.class);
+        requestTileListening(LtpoTile.class);
     }
 }
