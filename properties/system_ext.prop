@@ -1,2 +1,5 @@
 # IFAA
 sys.oplus.ifaa.model=ONEPLUS-R23851
+
+# Graphics
+ro.surface_flinger.panel_refresh_rate_node=/sys/kernel/oplus_display/test_te
