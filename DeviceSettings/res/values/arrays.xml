@@ -228,19 +228,23 @@
 
     <!-- Haptic Profiles -->
     <string-array name="haptic_profile_entries">
+        <item>@string/haptic_profile_default</item>
+        <item>@string/haptic_profile_soft</item>
+        <item>@string/haptic_profile_richtap</item>
+        <item>@string/haptic_profile_crisp</item>
+        <item>@string/haptic_profile_gentle</item>
         <item>@string/haptic_profile_op13crisp</item>
         <item>@string/haptic_profile_op13gentle</item>
-        <item>@string/haptic_profile_yaap_gentle</item>
-        <item>@string/haptic_profile_yaap_crisp</item>
-        <item>@string/haptic_profile_richtap</item>
     </string-array>
 
     <string-array name="haptic_profile_values" translatable="false">
+        <item>default</item>
+        <item>soft</item>
+        <item>richtap</item>
+        <item>crisp</item>
+        <item>gentle</item>
         <item>op13crisp</item>
         <item>op13gentle</item>
-        <item>gentle</item>
-        <item>crisp</item>
-        <item>richtap</item>
     </string-array>
 
     <!-- AOD Brightness -->
