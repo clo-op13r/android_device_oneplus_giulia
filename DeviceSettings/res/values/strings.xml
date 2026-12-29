@@ -362,4 +362,19 @@
 
     <!-- Slider -->
 
+
+    <!-- eSIM Switcher -->
+    <string name="esim_category_title">SIM &amp; eSIM</string>
+    <string name="esim_toggle_title">eSIM</string>
+    <string name="esim_toggle_summary">Use built-in eSIM instead of physical SIM 2</string>
+    <string name="esim_toggle_summary_switching">Switching SIM slot…</string>
+    <string name="esim_toggle_dialog_title">Enable eSIM?</string>
+    <string name="esim_toggle_dialog">Physical SIM 2 will be disabled while eSIM is enabled. Enable eSIM anyway?</string>
+    <string name="esim_toggle_dialog_cancel">Cancel</string>
+    <string name="esim_toggle_dialog_ok">Enable</string>
+    <string name="esim_reboot_dialog_title">Reboot required</string>
+    <string name="esim_reboot_dialog">Reboot your device to finish switching between eSIM and physical SIM 2 and refresh SIM entries.</string>
+    <string name="esim_reboot_now">Reboot now</string>
+    <string name="esim_reboot_later">Later</string>
+
 </resources>

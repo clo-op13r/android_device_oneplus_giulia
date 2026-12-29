@@ -17,13 +17,16 @@
 package org.lineageos.device.settings.ui.screens
 
 import android.content.Intent
+import android.os.PowerManager
 import android.os.SystemProperties
 import android.util.Log
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -40,6 +43,7 @@ import org.lineageos.device.settings.display.DisplayModeController
 import org.lineageos.device.settings.display.HbmController
 import org.lineageos.device.settings.display.PwmController
 import org.lineageos.device.settings.display.SunlightBoostController
+import org.lineageos.device.settings.esim.EsimController
 import org.lineageos.device.settings.fastcharge.FastChargeController
 import org.lineageos.device.settings.gamebar.GameBarSettingsActivity
 import org.lineageos.device.settings.kernel.KernelManagerActivity
@@ -50,8 +54,13 @@ import org.lineageos.device.settings.ui.appLabel
 import org.lineageos.device.settings.ui.arrayOptions
 import org.lineageos.device.settings.ui.defaultPrefs
 import org.lineageos.device.settings.ui.picker.AppPickerDialog
+import org.lineageos.device.settings.ui.picker.EsimRebootDialog
+import org.lineageos.device.settings.ui.picker.EsimWarningDialog
 import org.lineageos.device.settings.ui.picker.HbmWarningDialog
 import org.lineageos.device.settings.ui.SettingsScroll
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.lineageos.device.settings.utils.FileUtils
 
 private const val TAG = "DeviceSettings"
@@ -66,6 +75,8 @@ fun MainScreen(
     val display = remember { DisplayModeController.getInstance(context) }
     val hbmController = remember { HbmController.getInstance(context) }
     val pwmController = remember { PwmController.getInstance(context) }
+    val esimController = remember { EsimController.getInstance(context) }
+    val scope = rememberCoroutineScope()
     val aodController = remember { AodBrightnessController.getInstance(context) }
     val bypassCharging = remember { BypassChargingController.getInstance(context) }
     val fastCharge = remember { FastChargeController.getInstance(context) }
@@ -110,11 +121,16 @@ fun MainScreen(
     val pwmWritable = FileUtils.isFileWritable(Constants.NODE_ONEPULSE_PWM)
     val hbmWritable = FileUtils.isFileWritable(Constants.NODE_HBM)
     val aodPresent = FileUtils.isFileWritable(Constants.NODE_AOD_LIGHT_MODE)
+    val esimSupported = remember { esimController.isSupported() }
     val bypassSupported = bypassCharging.isBypassChargingSupported
     val fastSupported = fastCharge.isSupported
 
     var pwm by remember { mutableStateOf(pwmController.isPwmEnabled) }
     var hbm by remember { mutableStateOf(hbmController.isHbmEnabled) }
+    var esimEnabled by remember { mutableStateOf(esimController.isEsimEnabled()) }
+    var esimSwitching by remember { mutableStateOf(false) }
+    var showEsimWarning by remember { mutableStateOf(false) }
+    var showEsimReboot by remember { mutableStateOf(false) }
     var sunlight by remember {
         mutableStateOf(prefs.getBoolean(Constants.KEY_SUNLIGHT_BOOST, true))
     }
@@ -189,6 +205,34 @@ fun MainScreen(
         broadcast()
     }
 
+    fun syncEsimState() {
+        if (!esimSupported) return
+        scope.launch {
+            esimEnabled = withContext(Dispatchers.IO) {
+                esimController.currentGpioState() == 1
+            }
+        }
+    }
+
+    fun toggleEsim(enable: Boolean) {
+        if (esimSwitching) return
+        esimSwitching = true
+        scope.launch {
+            withContext(Dispatchers.IO) {
+                esimController.setEsimEnabled(enable)
+            }
+            esimEnabled = withContext(Dispatchers.IO) {
+                esimController.currentGpioState() == 1
+            }
+            esimSwitching = false
+            showEsimReboot = true
+        }
+    }
+
+    LaunchedEffect(esimSupported) {
+        syncEsimState()
+    }
+
     OnResume {
         syncHbmPwm()
         sunlight = prefs.getBoolean(Constants.KEY_SUNLIGHT_BOOST, true)
@@ -196,6 +240,7 @@ fun MainScreen(
             chargingSpeed = fastCharge.chargingSpeedMode
         }
         aodMode = aodController.mode
+        syncEsimState()
     }
 
     val appMode = usage == Constants.NOTIF_SLIDER_FOR_APPLAUNCH
@@ -441,6 +486,50 @@ fun MainScreen(
             }
         }
 
+        if (esimSupported) {
+            PreferenceGroup(title = stringResource(R.string.esim_category_title)) {
+                item {
+                    SwitchPreference(
+                        title = stringResource(R.string.esim_toggle_title),
+                        summary = stringResource(
+                            if (esimSwitching) R.string.esim_toggle_summary_switching
+                            else R.string.esim_toggle_summary
+                        ),
+                        checked = esimEnabled,
+                        enabled = !esimSwitching,
+                        customIcon = { PrefIcon(R.drawable.ic_settings_esim) },
+                        onCheckedChange = { enable ->
+                            if (enable) {
+                                showEsimWarning = true
+                            } else {
+                                toggleEsim(false)
+                            }
+                        },
+                    )
+                }
+            }
+        }
+
+    }
+
+    if (showEsimWarning) {
+        EsimWarningDialog(
+            onEnable = {
+                showEsimWarning = false
+                toggleEsim(true)
+            },
+            onCancel = { showEsimWarning = false },
+        )
+    }
+
+    if (showEsimReboot) {
+        EsimRebootDialog(
+            onReboot = {
+                showEsimReboot = false
+                context.getSystemService(PowerManager::class.java)?.reboot(null)
+            },
+            onLater = { showEsimReboot = false },
+        )
     }
 
     if (showHbmWarning) {

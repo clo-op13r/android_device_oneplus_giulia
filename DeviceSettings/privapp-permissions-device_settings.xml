@@ -17,5 +17,8 @@
 <permissions>
     <privapp-permissions package="org.lineageos.device.settings">
         <permission name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+        <permission name="android.permission.CHANGE_COMPONENT_ENABLED_STATE"/>
+        <permission name="android.permission.SECURE_ELEMENT_PRIVILEGED_OPERATION"/>
+        <permission name="android.permission.REBOOT"/>
     </privapp-permissions>
 </permissions>

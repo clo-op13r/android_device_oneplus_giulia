@@ -202,6 +202,9 @@ public class Constants {
      *  refreshrate package, which is no longer registered: LTPO stays on. */
     public static final String KEY_LTPO_ENABLED = "ltpo_enabled";
 
+    /** eSIM vs physical SIM 2 slot switch preference (persistent DE storage). */
+    public static final String KEY_ESIM_ENABLED = "esim_enabled";
+
     /** Broadcast sent whenever the LTPO master switch changes, so the QS tile
      *  (LtpoTile) and any other UI stays in sync. Package-scoped, same app. */
     public static final String ACTION_LTPO_STATE_CHANGED =
