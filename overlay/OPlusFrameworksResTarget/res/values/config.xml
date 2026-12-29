@@ -443,4 +443,14 @@
     <integer name="device_idle_motion_inactive_to_ms">15000</integer>
     <integer name="device_idle_max_temp_app_allowlist_duration_ms">60000</integer>
     <integer name="device_idle_notification_allowlist_duration_ms">10000</integer>
+
+    <!-- Enable dedicated keyboard vibration settings and intensity slider -->
+    <bool name="config_keyboardVibrationSettingsSupported">true</bool>
+    <bool name="config_keyboardVibrationSettingsIntensitySupported">true</bool>
+    <integer name="config_defaultKeyboardVibrationIntensity">3</integer>
+    <string-array name="config_keyboardVibrationIntensityScaleFactors" translatable="false">
+        <item>0.4</item>
+        <item>0.7</item>
+        <item>1.0</item>
+    </string-array>
 </resources>
