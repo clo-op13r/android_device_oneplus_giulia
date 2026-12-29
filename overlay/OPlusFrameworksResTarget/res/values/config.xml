@@ -160,16 +160,8 @@
          auto-brightness adjustment setting. -->
     <fraction name="config_autoBrightnessAdjustmentMaxGamma">100%</fraction>
 
-    <!-- Stability requirements in milliseconds for accepting a new brightness level.  This is used
-         for debouncing the light sensor.  Different constants are used to debounce the light sensor
-         when adapting to brighter or darker environments.  This parameter controls how quickly
-         brightness changes occur in response to an observed change in light level that exceeds the
-         hysteresis threshold. -->
-    <integer name="config_autoBrightnessBrighteningLightDebounce">1000</integer>
-    <integer name="config_autoBrightnessDarkeningLightDebounce">1000</integer>
-
     <!-- Boolean indicating whether display white balance is supported. -->
-    <bool name="config_displayWhiteBalanceAvailable">true</bool>
+    <bool name="config_displayWhiteBalanceAvailable">false</bool>
 
     <!-- See AmbientSensor.AmbientColorTemperatureSensor.
          The ambient color temperature sensor name. -->
@@ -397,14 +389,14 @@
     <bool name="config_fillMainBuiltInDisplayCutout">true</bool>
 
     <!-- Paths to the libraries that contain device specific key handlers -->
-    <string-array name=config_deviceKeyHandlerLibs translatable=false>
-        <item>/system_ext/app/KeyHandler/KeyHandler.apk</item>
+    <string-array name="config_deviceKeyHandlerLibs" translatable="false">
+        <item>/system_ext/priv-app/DeviceSettings/DeviceSettings.apk</item>
         <item>/system_ext/app/OplusTouchWake/OplusTouchWake.apk</item>
     </string-array>
 
     <!-- Names of the key handler classes -->
-    <string-array name=config_deviceKeyHandlerClasses translatable=false>
-        <item>org.lineageos.settings.device.KeyHandler</item>
+    <string-array name="config_deviceKeyHandlerClasses" translatable="false">
+        <item>org.lineageos.device.settings.KeyHandler</item>
         <item>co.aospa.oplus.touchwake.TouchWakeKeyHandler</item>
     </string-array>
 
@@ -419,7 +411,7 @@
 
          Note: If the display supports multiple resolutions, please define the path config based on
          the highest resolution so that it can be scaled correctly in each resolution. -->
-    <string translatable=false name=config_mainDisplayShape>
+    <string name="config_mainDisplayShape" translatable="false">
         M 115,0
         L 1149,0
         A 115,115 0 0,1 1264,115
@@ -431,4 +423,24 @@
         A 115,115 0 0,1 115,0
         Z
     </string>
+
+    <!-- Automatically demote background battery drainers to the restricted standby bucket -->
+    <bool name="config_bg_current_drain_monitor_enabled">true</bool>
+    <bool name="config_bg_current_drain_event_duration_based_threshold_enabled">true</bool>
+    <array name="config_bg_current_drain_threshold_to_restricted_bucket">
+        <item>1.5</item>
+        <item>3.0</item>
+    </array>
+    <array name="config_bg_current_drain_threshold_to_bg_restricted">
+        <item>3.0</item>
+        <item>6.0</item>
+    </array>
+
+    <!-- Enter light/deep Doze faster, skip sensor/GPS sensing, and trim post-push allowlist windows -->
+    <integer name="device_idle_light_after_inactive_to_ms">60000</integer>
+    <integer name="device_idle_sensing_to_ms">0</integer>
+    <integer name="device_idle_locating_to_ms">0</integer>
+    <integer name="device_idle_motion_inactive_to_ms">15000</integer>
+    <integer name="device_idle_max_temp_app_allowlist_duration_ms">60000</integer>
+    <integer name="device_idle_notification_allowlist_duration_ms">10000</integer>
 </resources>
