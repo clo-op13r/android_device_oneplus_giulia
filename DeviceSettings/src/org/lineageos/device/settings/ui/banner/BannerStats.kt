@@ -31,7 +31,7 @@ data class BannerSnapshot(
 )
 
 object BannerFacts {
-    private const val SOH_UI = "/sys/class/oplus_chg/battery/ui_soh"
+    private const val SOH_UI = "/sys/class/oplus_chg/battery/battery_ui_soh"
     private const val SOH_BATT = "/sys/class/oplus_chg/battery/battery_soh"
     private const val CHARGE_FULL = "/sys/class/power_supply/battery/charge_full"
     private const val CHARGE_FULL_DESIGN = "/sys/class/power_supply/battery/charge_full_design"
@@ -54,7 +54,7 @@ object BannerFacts {
         return sku.uppercase(Locale.US)
     }
 
-    fun modelName(sku: String): String = "13"
+    fun modelName(sku: String): String = "13R"
 
     fun readVolatile(context: Context): BannerSnapshot {
         val mem = memory()

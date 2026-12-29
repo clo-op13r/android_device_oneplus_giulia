@@ -100,7 +100,7 @@ public final class KernelController {
     public static final class Cluster {
         public final int policy;
         public final int[] cpus;
-        /** Little / Big / Prime. */
+        /** Little / Mid / Big / Prime. */
         public final String kind;
         /** "CPU0–5". */
         public final String range;
@@ -152,8 +152,12 @@ public final class KernelController {
                         : lastPossibleCpu() + 1;
                 cpus = cpuSpan(policy, next);
             }
+            long maxKhz = parseLong(read(policyNode(policy, "cpuinfo_max_freq")), 0);
+            long peerKhz = policies.size() == 4 && (i == 1 || i == 2)
+                    ? parseLong(read(policyNode(policies.get(i == 1 ? 2 : 1), "cpuinfo_max_freq")), 0)
+                    : 0;
             clusters.add(new Cluster(policy, cpus,
-                    clusterKind(i, policies.size()), cpuRange(cpus)));
+                    clusterKind(i, policies.size(), maxKhz, peerKhz), cpuRange(cpus)));
         }
         return clusters;
     }
@@ -173,11 +177,21 @@ public final class KernelController {
         return max;
     }
 
-    /** Little / Big / Prime by position: lowest policy is little, highest prime. */
+    /** Little / Mid / Big / Prime by position and middle-cluster max frequency. */
     static String clusterKind(int index, int count) {
+        return clusterKind(index, count, 0, 0);
+    }
+
+    static String clusterKind(int index, int count, long maxKhz, long peerKhz) {
         if (count <= 1) return "CPU";
         if (index == 0) return "Little";
         if (index == count - 1) return count == 2 ? "Big" : "Prime";
+        if (count == 4 && (index == 1 || index == 2)) {
+            if (maxKhz > 0 && peerKhz > 0 && maxKhz != peerKhz) {
+                return maxKhz > peerKhz ? "Big" : "Mid";
+            }
+            return index == 1 ? "Big" : "Mid";
+        }
         return "Big";
     }
 
