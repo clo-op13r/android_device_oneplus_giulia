@@ -43,6 +43,9 @@ PRODUCT_PACKAGES += \
     init.giulia.rc \
     init.haptics.rc
 
+# OnePlus Settings
+
+
 # Overlays
 DEVICE_PACKAGE_OVERLAYS += \
     $(LOCAL_PATH)/overlay-custom
@@ -52,10 +55,13 @@ PRODUCT_PACKAGES += \
     FrameworksResEuicc_NA \
     FrameworksResEuicc_ROW \
     OPlusFrameworksResTarget \
+    OPlusFrameworksResTargetCN \
     OPlusSettingsProviderResTarget \
+    OPlusSettingsProviderResTargetCN \
     OPlusSettingsResTarget \
     OPlusSystemUIResTarget \
-    OPlusWifiResTarget
+    OPlusWifiResTarget \
+    OPlusWifiResTargetCN
 
 # Regional properties
 REGIONAL_PROP_FILES := $(wildcard $(LOCAL_PATH)/properties/*/*.prop)
@@ -72,8 +78,6 @@ PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH)
 
 # Telephony
-    OplusEuicc
-
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.telephony.euicc.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/android.hardware.telephony.euicc.xml
 
