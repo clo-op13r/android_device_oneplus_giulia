@@ -10,7 +10,6 @@ PRODUCT_AAPT_PREF_CONFIG := xxxhdpi
 
 # Alert slider
 PRODUCT_PACKAGES += \
-    KeyHandler \
     tri-state-key-calibrate
 
 # Screen-off touch gestures
@@ -41,9 +40,6 @@ PRODUCT_PACKAGES += \
 # Init
 PRODUCT_PACKAGES +=     init.haptics.rc
 
-# OnePlus Settings
-PRODUCT_PACKAGES += \n    OnePlusSettings
-
 # Overlays
 DEVICE_PACKAGE_OVERLAYS += \
     $(LOCAL_PATH)/overlay-custom
@@ -52,8 +48,6 @@ PRODUCT_PACKAGES += \
     FrameworksResEuicc_EU \
     FrameworksResEuicc_NA \
     FrameworksResEuicc_ROW \
-    KeyHandlerResTarget \
-    OnePlusSettingsResTarget \
     OPlusFrameworksResTarget \
     OPlusSettingsProviderResTarget \
     OPlusSettingsResTarget \
@@ -75,8 +69,6 @@ PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH)
 
 # Telephony
-PRODUCT_PACKAGES += \
-    OplusEsimSwitcher \
     OplusEuicc
 
 PRODUCT_COPY_FILES += \
