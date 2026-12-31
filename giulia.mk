@@ -13,6 +13,9 @@ $(call inherit-product, device/oneplus/giulia/device.mk)
 # Platform
 TARGET_BOARD_PLATFORM := pineapple
 
+# Official
+IS_OFFICIAL := true
+
 # Inherit some common NeotericOS stuff.
 $(call inherit-product, vendor/neoteric/target/product/neoteric-target.mk)
 
