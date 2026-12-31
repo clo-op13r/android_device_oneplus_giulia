@@ -10,6 +10,7 @@ PRODUCT_AAPT_PREF_CONFIG := xxxhdpi
 
 # Alert slider
 PRODUCT_PACKAGES += \
+    init.overlayfs.rc \
     tri-state-key-calibrate
 
 # Screen-off touch gestures
@@ -38,7 +39,9 @@ PRODUCT_PACKAGES += \
     hwservicemanager
 
 # Init
-PRODUCT_PACKAGES +=     init.haptics.rc
+PRODUCT_PACKAGES += \
+    init.giulia.rc \
+    init.haptics.rc
 
 # Overlays
 DEVICE_PACKAGE_OVERLAYS += \
