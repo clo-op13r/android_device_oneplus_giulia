@@ -1,0 +1,122 @@
+[
+    {
+        "remote": "neoteric",
+        "repository": "android_device_oneplus_sm8650-common",
+        "target_path": "device/oneplus/sm8650-common",
+        "revision": "cnb"
+    },
+    {
+        "remote": "neoteric",
+        "repository": "android_kernel_oneplus_sm8650",
+        "target_path": "kernel/oneplus/sm8650",
+        "revision": "cnb"
+    },
+    {
+        "remote": "neoteric",
+        "repository": "android_kernel_oneplus_sm8650-modules",
+        "target_path": "kernel/oneplus/sm8650-modules",
+        "revision": "cnb"
+    },
+    {
+        "remote": "neoteric",
+        "repository": "android_kernel_oneplus_sm8650-devicetrees",
+        "target_path": "kernel/oneplus/sm8650-devicetrees",
+        "revision": "cnb"
+    },
+    {
+        "remote": "neoteric",
+        "repository": "android_vendor_oneplus_giulia",
+        "target_path": "vendor/oneplus/giulia",
+        "revision": "cnb"
+    },
+    {
+        "remote": "neoteric",
+        "repository": "android_vendor_oneplus_sm8650-common",
+        "target_path": "vendor/oneplus/sm8650-common",
+        "revision": "cnb"
+    },
+    {
+        "remote": "neoteric",
+        "repository": "android_hardware_oplus",
+        "target_path": "hardware/oplus",
+        "revision": "cnb"
+    },
+    {
+        "remote": "neoteric",
+        "repository": "android_vendor_qcom_opensource_recovery-ext",
+        "target_path": "vendor/qcom/opensource/recovery-ext",
+        "revision": "cnb"
+    },
+    {
+        "remote": "neoteric",
+        "repository": "android_hardware_qcom_display",
+        "target_path": "hardware/qcom-caf/sm8650/display/hal",
+        "revision": "cnb-8650_6.6"
+    },
+    {
+        "remote": "neoteric",
+        "repository": "android_vendor_qcom_opensource_display-core",
+        "target_path": "hardware/qcom-caf/sm8650/display/core",
+        "revision": "cnb-8650_6.6"
+    },
+    {
+        "remote": "neoteric",
+        "repository": "android_vendor_qcom_opensource_display-intf",
+        "target_path": "hardware/qcom-caf/sm8650/display/intf",
+        "revision": "cnb-8650_6.6"
+    },
+    {
+        "remote": "neoteric",
+        "repository": "android_hardware_qcom_gps",
+        "target_path": "hardware/qcom-caf/sm8650/gps",
+        "revision": "cnb-8650"
+    },
+    {
+        "remote": "neoteric",
+        "repository": "android_hardware_qcom_audio",
+        "target_path": "hardware/qcom-caf/sm8650/audio/primary-hal",
+        "revision": "cnb-8650-aidl"
+    },
+    {
+        "remote": "neoteric",
+        "repository": "android_vendor_qcom_opensource_agm",
+        "target_path": "hardware/qcom-caf/sm8650/audio/agm",
+        "revision": "cnb-8650-aidl"
+    },
+    {
+        "remote": "neoteric",
+        "repository": "android_vendor_qcom_opensource_arpal-lx",
+        "target_path": "hardware/qcom-caf/sm8650/audio/pal",
+        "revision": "cnb-8650-aidl"
+    },
+    {
+        "remote": "neoteric",
+        "repository": "android_vendor_qcom_opensource_audioreach-graphservices",
+        "target_path": "hardware/qcom-caf/sm8650/audio/graphservices",
+        "revision": "cnb-8650-aidl"
+    },
+    {
+        "remote": "neoteric",
+        "repository": "android_vendor_qcom_opensource_audio-hal_st-hal-ar",
+        "target_path": "hardware/qcom-caf/sm8650/audio/st-hal-ar",
+        "revision": "cnb-8650-aidl"
+    },
+    {
+        "remote": "neoteric",
+        "repository": "android_hardware_qcom_thermal",
+        "target_path": "vendor/qcom/opensource/thermal-hal",
+        "revision": "cnb"
+    },
+    {
+        "remote": "neoteric",
+        "repository": "android_vendor_dolby",
+        "target_path": "vendor/dolby",
+        "revision": "cnb"
+    },
+    {
+        "remote": "neoteric",
+        "repository": "android_packages_apps_Aperture",
+        "target_path": "packages/apps/Aperture",
+        "revision": "cnb"
+    }
+]

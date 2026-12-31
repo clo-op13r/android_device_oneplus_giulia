@@ -10,6 +10,9 @@ BOARD_SUPER_PARTITION_SIZE := 14266433536
 # Include the common OEM chipset BoardConfig.
 include device/oneplus/sm8650-common/BoardConfigCommon.mk
 
+# Inherit NeotericOS board config
+include vendor/neoteric/target/board/BoardConfigNeoteric.mk
+
 DEVICE_PATH := device/oneplus/giulia
 
 # Assert
