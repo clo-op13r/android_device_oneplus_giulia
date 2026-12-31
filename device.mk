@@ -43,22 +43,18 @@ PRODUCT_PACKAGES += \
     init.giulia.rc \
     init.haptics.rc
 
-# OnePlus Settings
-
-
 # Overlays
-DEVICE_PACKAGE_OVERLAYS += \
-    $(LOCAL_PATH)/overlay-custom
-
 PRODUCT_PACKAGES += \
     FrameworksResEuicc_EU \
     FrameworksResEuicc_NA \
     FrameworksResEuicc_ROW \
     OPlusFrameworksResTarget \
     OPlusFrameworksResTargetCN \
+    OPlusApertureResTarget \
+    OPlusNetworkStackResTarget \
     OPlusSettingsProviderResTarget \
-    OPlusSettingsProviderResTargetCN \
     OPlusSettingsResTarget \
+    OPlusSettingsProviderResTargetCN \
     OPlusSystemUIResTarget \
     OPlusWifiResTarget \
     OPlusWifiResTargetCN

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Paranoid Android
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Filter IPv6 RAs for 1/2 of lifetime in Deep Doze (reduces 50s RA wakes to 150s on 300s-prefix routers) -->
+    <integer name="config_apfDozeRaLifetimeFraction">2</integer>
+</resources>
