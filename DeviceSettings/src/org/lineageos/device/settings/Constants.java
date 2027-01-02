@@ -126,13 +126,14 @@ public class Constants {
     public static final String ACTION_CHARGING_SPEED_CHANGED =
             "org.lineageos.device.settings.action.CHARGING_SPEED_CHANGED";
 
-    /** cool_down steps on svooc_2_0_curr_table (Ibus mA), DT vooc_curr_table_type=2.
-     *  0 unvotes USER_VOTER entirely: the 9.5 A / 100 W brick class.
-     *  1: 1500 mA (Night mode)
-     *  8: 4500 mA (Default mode: ~35-40W max) */
+    /** cool_down steps on cp_curr_table (Ibatt mA, 2:1 charge pump -> Ibus = Ibatt/2),
+     *  DT vooc_curr_table_type=3 (VOOC_CP_CURR_TABLE) and pps/ufcs_cp_cool_down_oplus_curve.
+     *  0: unvotes USER_VOTER entirely -> full 80W SuperVOOC / 55W PPS.
+     *  1: 2000 mA Ibatt / 1000 mA Ibus (Night mode: ~10W max)
+     *  14: 8000 mA Ibatt / 4000 mA Ibus (Default mode: ~40W max) */
     public static final String COOL_DOWN_UNLIMITED = "0";
-    public static final String COOL_DOWN_NIGHT = "1";      // 1500 mA
-    public static final String COOL_DOWN_STANDARD = "8";   // 4500 mA (~35-40W max)
+    public static final String COOL_DOWN_NIGHT = "1";      // ~10W (1000 mA Ibus)
+    public static final String COOL_DOWN_STANDARD = "14";  // ~40W (4000 mA Ibus)
 
     /** Mirrored to Settings.System for the SystemUI charging HUD, which must not
      *  read oplus_chg itself (platform_app is denied search on that dir). */

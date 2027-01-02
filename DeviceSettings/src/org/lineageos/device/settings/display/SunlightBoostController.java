@@ -120,6 +120,12 @@ public class SunlightBoostController {
                 }
                 stopListening();
             } else if (Intent.ACTION_SCREEN_ON.equals(intent.getAction())) {
+                if (mAutoEngaged && !isHbmNodeOn()) {
+                    mAutoEngaged = false;
+                    mReleaseOnWake = false;
+                    mHandler.removeCallbacks(mWakeRelease);
+                    mPrefs.edit().putBoolean(KEY_AUTO_ENGAGED, false).apply();
+                }
                 updateState();
                 if (mReleaseOnWake) {
                     mHandler.postDelayed(mWakeRelease, WAKE_RELEASE_DELAY_MS);
@@ -272,11 +278,15 @@ public class SunlightBoostController {
             return;
         }
 
-        // enableHbm() refuses while PWM one-pulse is active
+        // Mark engaged before enableHbm() parks auto-brightness so mBrightnessModeObserver
+        // never unregisters ALS if dispatched eagerly; roll back if enableHbm() refuses.
+        mAutoEngaged = true;
         if (DisplayModeController.getInstance(mContext).enableHbm()) {
-            mAutoEngaged = true;
             mPrefs.edit().putBoolean(KEY_AUTO_ENGAGED, true).apply();
+            DisplayModeController.getInstance(mContext).broadcastStateChange();
             Log.i(TAG, "Sunlight boost engaged at " + lux + " lux");
+        } else {
+            mAutoEngaged = false;
         }
     }
 
@@ -293,6 +303,7 @@ public class SunlightBoostController {
         mReleaseOnWake = false;
         mHandler.removeCallbacks(mWakeRelease);
         mPrefs.edit().putBoolean(KEY_AUTO_ENGAGED, false).apply();
+        DisplayModeController.getInstance(mContext).broadcastStateChange();
         Log.i(TAG, "Sunlight boost disengaged: " + reason);
     }
 

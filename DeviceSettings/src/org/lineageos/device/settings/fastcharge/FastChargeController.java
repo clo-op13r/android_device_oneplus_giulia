@@ -5,10 +5,12 @@
 
 package org.lineageos.device.settings.fastcharge;
 
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.provider.Settings;
+import android.service.quicksettings.TileService;
 import android.util.Log;
 
 import androidx.preference.PreferenceManager;
@@ -51,7 +53,7 @@ public class FastChargeController {
     public String getChargingSpeedMode() {
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(mContext);
         if (prefs.contains(Constants.KEY_CHARGING_SPEED)) {
-            return prefs.getString(Constants.KEY_CHARGING_SPEED, Constants.CHARGING_SPEED_DEFAULT);
+            return prefs.getString(Constants.KEY_CHARGING_SPEED, Constants.CHARGING_SPEED_FAST);
         }
         // Migration from legacy toggles
         if (prefs.getBoolean(Constants.KEY_NIGHT_CHARGING, false)) {
@@ -59,7 +61,7 @@ public class FastChargeController {
         } else if (!prefs.getBoolean(Constants.KEY_FAST_CHARGING, true)) {
             return Constants.CHARGING_SPEED_DEFAULT;
         }
-        return Constants.CHARGING_SPEED_DEFAULT;
+        return Constants.CHARGING_SPEED_FAST;
     }
 
     public void setChargingSpeedMode(String mode) {
@@ -171,5 +173,11 @@ public class FastChargeController {
         Intent intent = new Intent(Constants.ACTION_CHARGING_SPEED_CHANGED);
         intent.setPackage(mContext.getPackageName());
         mContext.sendBroadcast(intent);
+        try {
+            TileService.requestListeningState(mContext,
+                    new ComponentName(mContext, ChargingSpeedTile.class));
+        } catch (Exception e) {
+            Log.w(TAG, "Failed to refresh ChargingSpeedTile", e);
+        }
     }
 }
