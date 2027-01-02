@@ -9,7 +9,7 @@
 #       else) restores the vendor default from init.kernel.post_boot-memory.sh.
 #       0 leaves zram reset, i.e. no compressed swap.
 #   $2  compression algorithm; must be listed in comp_algorithm. Empty or
-#       "keep" keeps the current one (lz4 on the default path).
+#       "keep" keeps the current one (zstd on the default path).
 #
 # init passes "default"/"keep" when the props are unset or empty, since an
 # empty ${prop} would make it refuse to start the service.
@@ -45,12 +45,18 @@ case "$PCT" in
         ;;
     *)
         # Same formula as configure_zram_parameters(): 75% of the rounded-up
-        # RAM size, capped at 8 GiB, lz4.
+        # RAM size, capped at 8 GiB, zstd (falling back to lz4).
         PCT=default
         ram_gb=$(( mem_kb / 1048576 + 1 ))
         size_mb=$(( ram_gb * 1024 * 3 / 4 ))
         [ $size_mb -gt 8192 ] && size_mb=8192
-        [ -z "$ALGO" ] && ALGO=lz4
+        if [ -z "$ALGO" ]; then
+            if grep -qw zstd $ZRAM/comp_algorithm 2>/dev/null; then
+                ALGO=zstd
+            else
+                ALGO=lz4
+            fi
+        fi
         ;;
 esac
 
