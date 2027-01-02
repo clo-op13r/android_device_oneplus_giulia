@@ -102,6 +102,9 @@ blob_fixups: blob_fixups_user_type = {
             'gHwFilterMode=3\n'
             'igmp_offload_enable=1\n\nEND',
         ),
+    'vendor/etc/thermal-engine.conf': blob_fixup()
+        .regex_replace('thresholds 35000 ', 'thresholds 40000 ')
+        .regex_replace('thresholds_clr 33000 ', 'thresholds_clr 38000 '),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
@@ -115,7 +118,7 @@ module = ExtractUtilsModule(
 add_generated_thermal_engine_config(
     module,
     horae_target_config='system_ext/etc/horae/horae_SM8650.conf',
-    boost_ceiling_below=35,
+    boost_ceiling_below=40,
 )
 
 if __name__ == '__main__':
