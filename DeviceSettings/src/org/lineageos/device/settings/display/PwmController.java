@@ -34,6 +34,11 @@ public class PwmController {
         return sInstance;
     }
 
+    public boolean isSupported() {
+        return FileUtils.isFileWritable(Constants.NODE_ONEPULSE_PWM)
+                && FileUtils.readLineTrimmed(Constants.NODE_ONEPULSE_PWM) != null;
+    }
+
     public boolean isPwmEnabled() {
         // The kernel state resets on reboot, so the node is the source of truth;
         // the preference is only a fallback while the node is unreadable
