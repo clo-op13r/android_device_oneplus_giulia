@@ -313,10 +313,10 @@ SPDX-License-Identifier: BSD-3-Clause-Clear
       </point>
     </sdrHdrRatioMap>
   </highBrightnessMode>
-  <screenBrightnessRampFastDecrease>0.06</screenBrightnessRampFastDecrease>
-  <screenBrightnessRampFastIncrease>0.06</screenBrightnessRampFastIncrease>
-  <screenBrightnessRampSlowDecrease>0.04</screenBrightnessRampSlowDecrease>
-  <screenBrightnessRampSlowIncrease>0.04</screenBrightnessRampSlowIncrease>
+  <screenBrightnessRampFastDecrease>0.7</screenBrightnessRampFastDecrease>
+  <screenBrightnessRampFastIncrease>0.7</screenBrightnessRampFastIncrease>
+  <screenBrightnessRampSlowDecrease>0.24</screenBrightnessRampSlowDecrease>
+  <screenBrightnessRampSlowIncrease>0.24</screenBrightnessRampSlowIncrease>
   <screenBrightnessRampIncreaseMaxMillis>1000</screenBrightnessRampIncreaseMaxMillis>
   <screenBrightnessRampDecreaseMaxMillis>1000</screenBrightnessRampDecreaseMaxMillis>
   <!-- Allow several FusionLight samples before accepting a change in ambient lux. -->
