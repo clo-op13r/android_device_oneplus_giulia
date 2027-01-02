@@ -9,19 +9,31 @@
         "remote": "neoteric",
         "repository": "android_kernel_oneplus_sm8650",
         "target_path": "kernel/oneplus/sm8650",
-        "revision": "cnb"
+        "revision": "cnb-mainline"
+    },
+    {
+        "remote": "neoteric",
+        "repository": "android_kernel_oneplus_sm8650-qcom",
+        "target_path": "kernel/oneplus/sm8650-qcom",
+        "revision": "cnb-mainline"
     },
     {
         "remote": "neoteric",
         "repository": "android_kernel_oneplus_sm8650-modules",
         "target_path": "kernel/oneplus/sm8650-modules",
-        "revision": "cnb"
+        "revision": "cnb-mainline"
     },
     {
         "remote": "neoteric",
         "repository": "android_kernel_oneplus_sm8650-devicetrees",
         "target_path": "kernel/oneplus/sm8650-devicetrees",
-        "revision": "cnb"
+        "revision": "cnb-mainline"
+    },
+    {
+        "remote": "neoteric",
+        "repository": "android_kernel_oneplus_sm8650-qcom-devicetree",
+        "target_path": "kernel/oneplus/sm8650-qcom-devicetree",
+        "revision": "cnb-mainline"
     },
     {
         "remote": "neoteric",
